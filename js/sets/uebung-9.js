@@ -97,14 +97,14 @@
   // ---------------------------------------------------------------- Aufgabe 2
   function scriptLines(letter, thr, err) {
     return [
-      err.L1 ? `$Drive = Get-Volume -DriveLetter ${err.L1}` : `$Drive = Get-Volume -DriveLetter ${letter}`,
-      err.L2 === 'mul' ? '$Prozent = ($Drive.SizeRemaining / $Drive.Size) * 1000'
-        : err.L2 === 'swap' ? '$Prozent = ($Drive.Size / $Drive.SizeRemaining) * 100'
-          : '$Prozent = ($Drive.SizeRemaining / $Drive.Size) * 100',
-      err.L3 ? `if ($Prozent -gt ${thr})` : `if ($Prozent -lt ${thr})`,
-      `{ Write-Host "Es sind weniger als ${thr} % Speicherplatz frei." }`,
+      err.L1 ? `$Volume = Get-Volume -DriveLetter ${err.L1}` : `$Volume = Get-Volume -DriveLetter ${letter}`,
+      err.L2 === 'mul' ? '$FreiAnteil = ($Volume.SizeRemaining / $Volume.Size) * 1000'
+        : err.L2 === 'swap' ? '$FreiAnteil = ($Volume.Size / $Volume.SizeRemaining) * 100'
+          : '$FreiAnteil = ($Volume.SizeRemaining / $Volume.Size) * 100',
+      err.L3 ? `if ($FreiAnteil -gt ${thr})` : `if ($FreiAnteil -lt ${thr})`,
+      `{ Write-Host "WARNUNG: Sicherungslaufwerk fast voll (unter ${thr} % frei)" }`,
       'else',
-      '{ Write-Host "Es ist genügend Speicherplatz verfügbar." }',
+      '{ Write-Host "OK: Freier Speicher reicht aus" }',
     ];
   }
 
@@ -142,9 +142,9 @@
       const bad = scriptLines(letter, thr, err), good = scriptLines(letter, thr, {});
       const norm = (s) => String(s).toLowerCase().replace(/\s+/g, '').replace(/[„“”]/g, '"');
       const checks = {
-        1: (s) => norm(s).includes('get-volume-driveletter' + letter.toLowerCase()) && /^\$drive=/.test(norm(s)),
-        2: (s) => /^\$prozent=\(?\$drive\.sizeremaining\/\$drive\.size\)?\*100$/.test(norm(s)),
-        3: (s) => new RegExp('^if\\(\\$prozent-lt' + thr + '\\)$').test(norm(s)),
+        1: (s) => norm(s).includes('get-volume-driveletter' + letter.toLowerCase()) && /^\$volume=/.test(norm(s)),
+        2: (s) => /^\$freianteil=\(?\$volume\.sizeremaining\/\$volume\.size\)?\*100$/.test(norm(s)),
+        3: (s) => new RegExp('^if\\(\\$freianteil-lt' + thr + '\\)$').test(norm(s)),
       };
       const lineOpts = bad.map((_, i) => `Zeile ${i + 1}`);
       const used = 50 + rng.int(-10, 25);
@@ -204,7 +204,7 @@
             ],
             explanation: `<pre class="sql">${good.map((l, i) => `${i + 1}  ${esc(l)}`).join('\n')}</pre>` + ul(lines.map((l) => ({
               1: `Zeile 1: Es muss das Laufwerk <strong>${letter}</strong> abgefragt werden, nicht ${err.L1}.`,
-              2: err.L2 === 'mul' ? 'Zeile 2: Für Prozent wird mit <strong>100</strong> multipliziert, nicht mit 1000.' : 'Zeile 2: Freier Anteil = <strong>SizeRemaining ÷ Size</strong>, nicht umgekehrt.',
+              2: err.L2 === 'mul' ? 'Zeile 2: Für den Prozentwert wird mit <strong>100</strong> multipliziert, nicht mit 1000.' : 'Zeile 2: Freier Anteil = <strong>SizeRemaining ÷ Size</strong>, nicht umgekehrt.',
               3: `Zeile 3: Gewarnt wird, wenn der Wert <strong>kleiner</strong> als ${thr} ist, also <code>-lt</code> statt <code>-gt</code>.`,
             }[l]))),
           },

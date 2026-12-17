@@ -193,38 +193,39 @@
   // ---------------------------------------------------------------- Aufgabe 3
   const WEBNAMES = { A: 'Kick-off', B: 'Anforderungen erfassen', C: 'Design und Konzept', D: 'Inhalte erstellen', E: 'Webentwicklung', F: 'Suchmaschinenoptimierung', G: 'Hosting-Anbieter auswählen', H: 'Server mieten', I: 'Testen', J: 'Veröffentlichung' };
 
+  // Bewertung einer Webseite (eigene Logik, Grenzwerte inklusive: „<=“ bzw. „>=“)
   function bewertung(lz, valid, mobil, seo) {
-    if (lz < 2) {
+    if (lz <= 2.5) {
       if (valid) {
-        if (mobil) return seo > 80 ? 'Hervorragend' : seo > 50 ? 'Gut, SEO ausbaufähig' : 'SEO schwach';
-        return seo > 80 ? 'Nicht mobilfreundlich, SEO gut' : 'Mobilfreundlichkeit und SEO ausbaufähig';
+        if (mobil) return seo >= 75 ? 'Sehr gut' : seo >= 45 ? 'Gut – SEO verbessern' : 'SEO mangelhaft';
+        return seo >= 75 ? 'Nicht responsiv, SEO in Ordnung' : 'Responsivität und SEO verbessern';
       }
-      return mobil ? 'HTML fehlerhaft, aber mobilfreundlich' : 'HTML fehlerhaft und nicht mobilfreundlich';
+      return mobil ? 'Code fehlerhaft, Layout responsiv' : 'Code fehlerhaft, Layout nicht responsiv';
     }
-    if (valid) return mobil ? 'Langsam, aber valide und mobilfreundlich' : 'Langsam und nicht mobilfreundlich';
-    return 'Langsam und HTML fehlerhaft';
+    if (valid) return mobil ? 'Zu langsam, sonst in Ordnung' : 'Zu langsam, Layout nicht responsiv';
+    return 'Zu langsam, Code fehlerhaft';
   }
-  const BEW_ALL = ['Hervorragend', 'Gut, SEO ausbaufähig', 'SEO schwach', 'Nicht mobilfreundlich, SEO gut', 'Mobilfreundlichkeit und SEO ausbaufähig', 'HTML fehlerhaft, aber mobilfreundlich', 'HTML fehlerhaft und nicht mobilfreundlich', 'Langsam, aber valide und mobilfreundlich', 'Langsam und nicht mobilfreundlich', 'Langsam und HTML fehlerhaft'];
-  const PSEUDO = `Funktion bewerte_website(ladezeit, html_valide, mobilfreundlich, seo_wert):
-    Wenn ladezeit < 2:
-        Wenn html_valide:
-            Wenn mobilfreundlich:
-                Wenn seo_wert > 80:        ergebnis = "Hervorragend"
-                Sonst, wenn seo_wert > 50: ergebnis = "Gut, SEO ausbaufähig"
-                Sonst:                     ergebnis = "SEO schwach"
-            Sonst:
-                Wenn seo_wert > 80: ergebnis = "Nicht mobilfreundlich, SEO gut"
-                Sonst:              ergebnis = "Mobilfreundlichkeit und SEO ausbaufähig"
-        Sonst:
-            Wenn mobilfreundlich: ergebnis = "HTML fehlerhaft, aber mobilfreundlich"
-            Sonst:                ergebnis = "HTML fehlerhaft und nicht mobilfreundlich"
-    Sonst:
-        Wenn html_valide:
-            Wenn mobilfreundlich: ergebnis = "Langsam, aber valide und mobilfreundlich"
-            Sonst:                ergebnis = "Langsam und nicht mobilfreundlich"
-        Sonst:
-            ergebnis = "Langsam und HTML fehlerhaft"
-    Rückgabe ergebnis`;
+  const BEW_ALL = ['Sehr gut', 'Gut – SEO verbessern', 'SEO mangelhaft', 'Nicht responsiv, SEO in Ordnung', 'Responsivität und SEO verbessern', 'Code fehlerhaft, Layout responsiv', 'Code fehlerhaft, Layout nicht responsiv', 'Zu langsam, sonst in Ordnung', 'Zu langsam, Layout nicht responsiv', 'Zu langsam, Code fehlerhaft'];
+  const PSEUDO = `Funktion pruefe_webseite(antwortzeit, code_fehlerfrei, responsiv, seo_punkte)
+    Wenn antwortzeit <= 2.5 dann
+        Wenn code_fehlerfrei dann
+            Wenn responsiv dann
+                Wenn seo_punkte >= 75 dann         urteil = "Sehr gut"
+                Sonst wenn seo_punkte >= 45 dann   urteil = "Gut – SEO verbessern"
+                Sonst                              urteil = "SEO mangelhaft"
+            Sonst
+                Wenn seo_punkte >= 75 dann urteil = "Nicht responsiv, SEO in Ordnung"
+                Sonst                      urteil = "Responsivität und SEO verbessern"
+        Sonst
+            Wenn responsiv dann urteil = "Code fehlerhaft, Layout responsiv"
+            Sonst               urteil = "Code fehlerhaft, Layout nicht responsiv"
+    Sonst
+        Wenn code_fehlerfrei dann
+            Wenn responsiv dann urteil = "Zu langsam, sonst in Ordnung"
+            Sonst               urteil = "Zu langsam, Layout nicht responsiv"
+        Sonst
+            urteil = "Zu langsam, Code fehlerhaft"
+    Rückgabe urteil`;
 
   const task3 = {
     id: 't3',
@@ -252,11 +253,11 @@
 
       const calls = [];
       while (calls.length < 2) {
-        const c = [rng.pick([0.8, 1.2, 1.5, 1.9, 2.0, 2.4, 3.1]), rng.chance(0.7), rng.chance(0.5), rng.pick([30, 45, 50, 51, 65, 80, 81, 92])];
+        const c = [rng.pick([0.9, 1.4, 2.0, 2.5, 2.6, 3.2]), rng.chance(0.7), rng.chance(0.5), rng.pick([30, 44, 45, 60, 74, 75, 88])];
         const res = bewertung(...c);
         if (!calls.some((x) => x.res === res)) calls.push({ c, res });
       }
-      const fmtCall = (c) => `bewerte_website(${String(c[0]).replace('.', '.')}, ${c[1] ? 'Wahr' : 'Falsch'}, ${c[2] ? 'Wahr' : 'Falsch'}, ${c[3]})`;
+      const fmtCall = (c) => `pruefe_webseite(${c[0]}, ${c[1] ? 'Wahr' : 'Falsch'}, ${c[2] ? 'Wahr' : 'Falsch'}, ${c[3]})`;
 
       return {
         intro: `<p>Für die ${ctx.b.kunden} soll eine Website aufgebaut werden. Sie arbeiten an der Planung mit.</p>`,
@@ -306,9 +307,9 @@ ergebnis = statistik(${B}, ${S}, ${Q}, ${Bo})</pre>`,
           },
           {
             id: 'e', label: 'e)',
-            prompt: `<p>Eine weitere Funktion bewertet die Website:</p><pre class="sql">${esc(PSEUDO)}</pre><p>Welche Rückgabe liefern die folgenden Aufrufe?</p>`,
+            prompt: `<p>Eine weitere Funktion beurteilt die Webseite:</p><pre class="sql">${esc(PSEUDO)}</pre><p>Welche Rückgabe liefern die folgenden Aufrufe?</p>`,
             fields: calls.map((x, i) => f.select('e' + i, `${i + 1}. ${fmtCall(x.c)}`, BEW_ALL, BEW_ALL.indexOf(x.res), 4)),
-            explanation: ul(calls.map((x) => `${fmtCall(x.c)}: ladezeit &lt; 2 → ${x.c[0] < 2 ? 'wahr' : 'falsch'}, html_valide → ${x.c[1] ? 'wahr' : 'falsch'}, mobilfreundlich → ${x.c[2] ? 'wahr' : 'falsch'}${x.c[0] < 2 && x.c[1] ? `, seo_wert ${x.c[3]} &gt; 80 → ${x.c[3] > 80 ? 'wahr' : 'falsch'}${x.c[3] <= 80 && x.c[2] ? `, &gt; 50 → ${x.c[3] > 50 ? 'wahr' : 'falsch'}` : ''}` : ''} ⇒ <strong>„${x.res}“</strong>`)) + '<p>Achtung: „&gt; 80“ ist bei genau 80 falsch.</p>',
+            explanation: ul(calls.map((x) => `${fmtCall(x.c)}: antwortzeit &lt;= 2.5 → ${x.c[0] <= 2.5 ? 'wahr' : 'falsch'}, code_fehlerfrei → ${x.c[1] ? 'wahr' : 'falsch'}, responsiv → ${x.c[2] ? 'wahr' : 'falsch'}${x.c[0] <= 2.5 && x.c[1] ? `, seo_punkte ${x.c[3]} &gt;= 75 → ${x.c[3] >= 75 ? 'wahr' : 'falsch'}${x.c[3] < 75 && x.c[2] ? `, &gt;= 45 → ${x.c[3] >= 45 ? 'wahr' : 'falsch'}` : ''}` : ''} ⇒ <strong>„${x.res}“</strong>`)) + '<p>Achtung: „&gt;=“ und „&lt;=“ schließen den Grenzwert ein – 2.5 Sekunden und genau 75 Punkte erfüllen die Bedingung.</p>',
           },
         ],
       };

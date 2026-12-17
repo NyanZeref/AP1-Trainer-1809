@@ -23,7 +23,7 @@
     points: 25,
     build(rng, ctx) {
       const h = ctx.h;
-      const offers = ['Support im Prozess- und IT-Management', 'Migrationsunterstützung', 'Big Data', 'Cloud-Hosting in allen Varianten', 'Datenschutzberatung (DSGVO und BDSG)', 'Webhosting', 'Remarketing gebrauchter IT-Geräte'];
+      const offers = ['IT-Beratung und Projektsteuerung', 'Umzug von Daten und Anwendungen auf neue Systeme', 'Auswertung großer Datenbestände (Datenanalyse)', 'Betrieb von Servern im eigenen Rechenzentrum oder in der Cloud', 'Datenschutzberatung (DSGVO und BDSG)', 'Hosting von Webseiten und Onlineshops', 'Rücknahme und Wiedervermarktung von Altgeräten'];
       const shown = rng.sample(offers, 5);
       return {
         intro: `<p>Ein Außendienstmitarbeiter hat erfahren, dass bei der ${h.kunde} die gesamte IT-Konzeption erneuert werden soll. Das Unternehmen stellt ${h.branche} her, hat mehrere Standorte weltweit und kann das Projekt mangels Personal nicht selbst umsetzen. Es soll extern vergeben werden.</p>`,
@@ -42,11 +42,11 @@
             id: 'b', label: 'b)',
             prompt: `<p>Das Leistungsportfolio umfasst unter anderem: ${shown.join(', ')}. Wählen Sie drei Angebote aus und beschreiben Sie sie dem Kunden in ganzen Sätzen so, dass der Nutzen für ihn deutlich wird.</p>`,
             fields: [1, 2, 3].map((i) => f.free('l' + i, `Angebot ${i} mit Erläuterung`, 3, i === 1 ? ul([
-              '<strong>Migrationsunterstützung</strong>: Wir übertragen Ihre Daten und Anwendungen sicher in die neue Umgebung, ohne dass Ihr Betrieb stillsteht.',
-              '<strong>Cloud-Hosting</strong>: Wir betreiben Ihre Systeme sicher in der Cloud. So zahlen Sie nur, was Sie nutzen, und können jederzeit erweitern.',
+              '<strong>Daten- und Systemumzug</strong>: Wir übertragen Ihre Daten und Anwendungen sicher in die neue Umgebung, ohne dass Ihr Betrieb stillsteht.',
+              '<strong>Serverbetrieb in der Cloud</strong>: Wir betreiben Ihre Systeme sicher in der Cloud. So zahlen Sie nur, was Sie nutzen, und können jederzeit erweitern.',
               '<strong>Datenschutzberatung</strong>: Wir prüfen Ihre Prozesse auf DSGVO-Konformität und schützen Sie so vor Bußgeldern und Imageschäden.',
-              '<strong>Big Data</strong>: Wir werten Ihre Produktions- und Vertriebsdaten aus, damit Sie fundierte Entscheidungen treffen.',
-              '<strong>Remarketing</strong>: Wir nehmen Ihre Altgeräte zurück, löschen die Daten zertifiziert und vermarkten sie weiter. Das spart Entsorgungskosten.',
+              '<strong>Datenanalyse</strong>: Wir werten Ihre Produktions- und Vertriebsdaten aus, damit Sie fundierte Entscheidungen treffen.',
+              '<strong>Rücknahme von Altgeräten</strong>: Wir nehmen Ihre Altgeräte zurück, löschen die Daten zertifiziert und vermarkten sie weiter. Das spart Entsorgungskosten.',
             ]) + '<p>Je Angebot 3 Punkte: sachlich richtig, nutzenbezogen, ganze Sätze.</p>' : '<p>Siehe Musterlösung bei Angebot 1.</p>', { rows: 3 })),
           },
           {
