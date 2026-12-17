@@ -32,7 +32,7 @@
             String(p.figure || '').replace(/<span data-slot="([^"]+)"><\/span>/g, (m, sid) => {
               const sf = p.fields.find((x) => x.id === sid);
               // Zellen ohne Feld bleiben als „?“ (Hilfswert) stehen; ein Feld mit falschem Typ ist ein Fehler
-              if (sf && sf.type !== 'number' && sf.type !== 'text') err(set, seed, `${t.id}.${p.id}.${sid}`, 'Tabellenfeld ohne passendes Zahl-/Textfeld');
+              if (sf && sf.type !== 'number' && sf.type !== 'text' && sf.type !== 'select') err(set, seed, `${t.id}.${p.id}.${sid}`, 'Tabellenfeld ohne passendes Zahl-/Text-/Auswahlfeld');
               return m;
             });
             p.fields.forEach((fd) => {

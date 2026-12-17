@@ -133,16 +133,20 @@ function renderSlot(att, t, p, fd, checked) {
       ? '<span class="slot-mark" aria-label="richtig">✓</span>'
       : `<span class="slot-fix" title="Richtige Lösung">${esc(S.correctText(fd))}</span>`;
   }
+  const aria = `aria-label="${esc(fd.label)} (${pts(fd.points)} P.)" title="${esc(fd.label)} · ${pts(fd.points)} P."`;
+  if (fd.type === 'select') {
+    return `<span class="slot slot-sel${cls}"><select id="${id}" data-k="${k}" ${checked ? 'disabled' : ''} ${aria}><option value="">– wählen –</option>
+      ${fd.options.map((o, i) => `<option value="${i}" ${String(v) === String(i) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>${fb}</span>`;
+  }
   return `<span class="slot${cls}"><input id="${id}" type="text" data-k="${k}" value="${esc(v)}" ${checked ? 'disabled' : ''}
-    ${fd.type === 'number' ? 'inputmode="decimal"' : ''} autocomplete="off" spellcheck="false"
-    aria-label="${esc(fd.label)} (${pts(fd.points)} P.)" title="${esc(fd.label)} · ${pts(fd.points)} P.">${fb}</span>`;
+    ${fd.type === 'number' ? 'inputmode="decimal"' : ''} autocomplete="off" spellcheck="false" ${aria}>${fb}</span>`;
 }
 /** Abbildung mit eingebetteten Feldern; liefert das HTML und die Ids der eingebetteten Felder. */
 function figureWithSlots(att, t, p, checked) {
   const used = new Set();
   if (!p.figure) return { html: '', used };
   const html = p.figure.replace(SLOT_RE, (m, fid) => {
-    const fd = p.fields.find((x) => x.id === fid && (x.type === 'number' || x.type === 'text'));
+    const fd = p.fields.find((x) => x.id === fid && (x.type === 'number' || x.type === 'text' || x.type === 'select'));
     if (!fd) return '<span class="slot-aux" title="Hilfswert – wird nicht bewertet">?</span>';
     used.add(fid);
     return renderSlot(att, t, p, fd, checked);

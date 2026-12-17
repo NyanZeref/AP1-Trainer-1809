@@ -8,7 +8,7 @@
  * Beim Installieren werden alle Dateien vorab gespeichert. Die Liste der Skripte wird
  * dabei aus der index.html gelesen, neue Aufgabensätze werden also automatisch erfasst.
  */
-const CACHE = 'ap1-trainer-v15';
+const CACHE = 'ap1-trainer-v16';
 const CORE = [
   './',
   'index.html',

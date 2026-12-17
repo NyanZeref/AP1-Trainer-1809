@@ -114,10 +114,13 @@
     build(rng) {
       const lv = rng.sample(Object.keys(RAIDS), 3);
       const rows = lv.map((l) => ({ l, n: rng.pick(RAIDS[l].n), s: rng.pick([1, 2, 4, 8, 12]) }));
-      return { parts: [part('a', '<p>Alle Festplatten im Verbund sind gleich groß.</p>', rows.flatMap((r, i) => [
+      // Eingaben direkt in der Tabelle: je Verbund Nettokapazität und erlaubte Ausfälle
+      const tbl = fig.table(['Verbund', 'Platten', 'Nettokapazität (TB)', 'Ausfall möglich'],
+        rows.map((r, i) => [`<strong>${r.l}</strong>`, `${r.n} × ${r.s} TB`, `<span data-slot="n${i}"></span>`, `<span data-slot="f${i}"></span>`]), 'data raid-in');
+      return { parts: [part('a', '<p>Alle Festplatten im Verbund sind gleich groß. Ergänzen Sie die Tabelle.</p>', rows.flatMap((r, i) => [
         f.num('n' + i, `${r.l} mit ${r.n} × ${r.s} TB – Nettokapazität`, RAIDS[r.l].net(r.n, r.s), 1, { unit: 'TB' }),
         f.select('f' + i, `${r.l} – wie viele Platten dürfen ausfallen?`, FAIL, RAIDS[r.l].fail, 1),
-      ]), ul(['<strong>RAID 0</strong> (Striping): n × Größe, keine Ausfallsicherheit', '<strong>RAID 1</strong> (Spiegelung): Kapazität einer Platte, eine darf ausfallen', '<strong>RAID 5</strong>: (n − 1) × Größe, eine Platte für Parität, mind. 3 Platten', '<strong>RAID 6</strong>: (n − 2) × Größe, zwei Platten für Parität, mind. 4 Platten', '<strong>RAID 10</strong>: gespiegelte Paare, die gestriped werden: n ÷ 2 × Größe; je Spiegelpaar darf eine Platte ausfallen']))] };
+      ]), ul(['<strong>RAID 0</strong> (Striping): n × Größe, keine Ausfallsicherheit', '<strong>RAID 1</strong> (Spiegelung): Kapazität einer Platte, eine darf ausfallen', '<strong>RAID 5</strong>: (n − 1) × Größe, eine Platte für Parität, mind. 3 Platten', '<strong>RAID 6</strong>: (n − 2) × Größe, zwei Platten für Parität, mind. 4 Platten', '<strong>RAID 10</strong>: gespiegelte Paare, die gestriped werden: n ÷ 2 × Größe; je Spiegelpaar darf eine Platte ausfallen']), tbl)] };
     },
   };
   const rb = {

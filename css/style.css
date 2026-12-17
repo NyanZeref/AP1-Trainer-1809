@@ -805,3 +805,12 @@ kbd { display: inline-block; min-width: 1.5em; padding: .05em .4em; border: 1px 
 .start-setup input[type=date] { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: .45rem .6rem; color-scheme: light dark; }
 .start-setup select { max-width: none; }
 @media (max-width: 760px) { .start-setup { grid-template-columns: 1fr; } }
+/* Auswahlfelder in Tabellenzellen (z. B. OSI-Tabelle) */
+.slot-sel { flex-direction: column; align-items: stretch; gap: 3px; }
+.slot-sel select { width: 100%; min-width: 9.5rem; padding: .3rem .4rem; border-color: var(--accent); }
+.slot-sel.ok select { background: var(--ok-bg); border-color: var(--ok); }
+.slot-sel.wrong select, .slot-sel.partial select { background: var(--bad-bg); border-color: var(--bad); }
+.slot-sel .slot-fix { white-space: normal; font-size: .9em; }
+.figure.has-slots table.osi-in td:first-child { text-align: center; width: 4.5rem; }
+table.err-in, table.raid-in { width: auto; min-width: min(100%, 30rem); margin-top: .75rem; }
+.figure.has-slots table.err-in td:first-child { text-align: center; }

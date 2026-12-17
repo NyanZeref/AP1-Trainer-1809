@@ -191,7 +191,15 @@
           },
           {
             id: 'c', label: 'c)',
-            prompt: '<p>Die Verbindung klappt nicht. Sie bereiten eine Fehlersuche nach dem OSI-Modell vor. Ergänzen Sie die Tabelle. Schicht 4 ist vorgegeben: Transportschicht · TCP/UDP · Ports · z. B. Verlust eines Segments.</p>',
+            prompt: '<p>Die Verbindung klappt nicht. Sie bereiten eine Fehlersuche nach dem OSI-Modell vor. Ergänzen Sie die Tabelle und nennen Sie darunter je einen möglichen Fehler. Schicht 4 ist als Beispiel vorgegeben (typischer Fehler dort: Verlust eines Segments).</p>',
+            // Auswahl direkt in der Tabelle
+            figure: fig.table(['Schicht', 'Name', 'Protokolle', 'Adressen'], [
+              ['<strong>7</strong>', '<span data-slot="n7"></span>', '<span data-slot="p7"></span>', '–'],
+              ['<strong>4</strong>', 'Transportschicht', 'TCP / UDP', 'Ports'],
+              ['<strong>3</strong>', '<span data-slot="n3"></span>', '<span data-slot="p3"></span>', '<span data-slot="a3"></span>'],
+              ['<strong>2</strong>', '<span data-slot="n2"></span>', '<span data-slot="p2"></span>', '<span data-slot="a2"></span>'],
+              ['<strong>1</strong>', '<span data-slot="n1"></span>', '–', '–'],
+            ], 'data osi-in'),
             fields: [
               f.select('n7', 'Schicht 7 – Name', OSI_NAMES, 0, 0.5),
               f.select('n3', 'Schicht 3 – Name', OSI_NAMES, 4, 0.5),

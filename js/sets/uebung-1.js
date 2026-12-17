@@ -166,7 +166,9 @@
           {
             id: 'e', label: 'e)',
             prompt: '<p>Ein Mitauszubildender hat diesen Netzplan (Angaben in Tagen) erstellt. Drei Werte sind falsch. Finden Sie die Fehler (in alphabetischer Reihenfolge der Vorgänge) und geben Sie den richtigen Wert an.</p>',
-            figure: pm.netzplanTable(nodes, shown, 'Tage'),
+            // Eintragen direkt in einer kleinen Tabelle unter dem Netzplan
+            figure: pm.netzplanTable(nodes, shown, 'Tage') + fig.table(['Fehler', 'Vorgang und Wert', 'richtiger Wert'],
+              errs.map((_, i) => [`<strong>${i + 1}.</strong>`, `<span data-slot="w${i}"></span>`, `<span data-slot="k${i}"></span>`]), 'data err-in'),
             fields: errs.flatMap(([id, c], i) => [
               f.select('w' + i, `${i + 1}. Fehler: Vorgang und Wert`, cellOpts, cells.findIndex((x) => x[0] === id && x[1] === c), 1),
               f.num('k' + i, `${i + 1}. Fehler: richtiger Wert`, V[id][c], 1),
