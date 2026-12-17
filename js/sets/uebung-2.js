@@ -177,7 +177,7 @@
           },
           {
             id: 'da', label: 'da)',
-            prompt: `<p>Auf der Download-Seite des E-Mail-Programms steht neben der Installationsdatei ein Hashwert:</p>${fig.table(['Datei', 'SHA-256'], [['mailclient_setup.exe', `<code>${hash.slice(0, 32)}<br>${hash.slice(32)}</code>`]])}<p>Erläutern Sie, wozu dieser Hashwert dient.</p>`,
+            prompt: `<p>Auf der Download-Seite des E-Mail-Programms steht neben der Installationsdatei ein Hashwert:</p>${fig.table(['Datei', 'SHA-256'], [['mailclient_setup.exe', `<code>${hash.match(/.{8}/g).join("<wbr>")}</code>`]])}<p>Erläutern Sie, wozu dieser Hashwert dient.</p>`,
             fields: [f.free('hash', 'Ihre Antwort', 4, '<p>Nach dem Download berechnet man selbst den SHA-256-Hashwert der Datei und vergleicht ihn mit dem angegebenen Wert. Stimmen beide überein, ist die Datei <strong>unverändert</strong>, also nicht beschädigt und nicht manipuliert (Integrität). Schon die kleinste Änderung ergibt einen völlig anderen Hashwert.</p>', { rows: 3 })],
           },
           {

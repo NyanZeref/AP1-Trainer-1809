@@ -344,7 +344,8 @@
       }
       const V = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
       const days = total + 2;
-      const desc = `Das Projekt beginnt mit Vorgang A (${D.A} Tage). Danach starten drei Vorgänge gleichzeitig: B (${D.B} Tage), D (${D.D} Tage) und E (${D.E} Tage). Auf B folgt C (${D.C} Tage). Erst wenn C, D und E abgeschlossen sind, beginnt F (${D.F} Tage). Zum Schluss folgt G (${D.G} Tage).`;
+      const tg = (k) => `${D[k]} Tag${D[k] === 1 ? '' : 'e'}`;
+      const desc = `Das Projekt beginnt mit Vorgang A (${tg('A')}). Danach starten drei Vorgänge gleichzeitig: B (${tg('B')}), D (${tg('D')}) und E (${tg('E')}). Auf B folgt C (${tg('C')}). Erst wenn C, D und E abgeschlossen sind, beginnt F (${tg('F')}). Zum Schluss folgt G (${tg('G')}).`;
 
       // c) SQL
       const grp = rng.pick([['Prioritaet', 'Priorität'], ['Zustand', 'Zustand'], ['MitarbeiterID', 'erfassendem Mitarbeiter']]);
@@ -381,7 +382,10 @@
           {
             id: 'ba', label: 'ba)',
             prompt: `<p>Für die Planung erhalten Sie folgende Angaben: ${desc}</p><p>Tragen Sie für jeden Vorgang den ersten und den letzten Projekttag ein (Tag 1 = erster Projekttag). Vorgang A ist vorgegeben.</p>`,
-            figure: fig.gantt(V.map((k) => ({ name: 'Vorgang ' + k, start: k === 'A' ? 1 : null, end: k === 'A' ? D.A : null, note: k === 'A' ? 'A' : '' })), days),
+            // erster/letzter Tag wird direkt in der Tabelle unter dem Diagramm eingetragen
+            figure: fig.gantt(V.map((k) => ({ name: 'Vorgang ' + k, start: k === 'A' ? 1 : null, end: k === 'A' ? D.A : null, note: k === 'A' ? 'A' : '' })), days) +
+              fig.table(['Vorgang', 'Dauer', 'erster Tag', 'letzter Tag'], V.map((k) => [`<strong>${k}</strong>`, tg(k),
+                k === 'A' ? 1 : `<span data-slot="s${k}"></span>`, k === 'A' ? D.A : `<span data-slot="e${k}"></span>`]), 'data gantt-in'),
             fields: ['B', 'C', 'D', 'E', 'F', 'G'].flatMap((k) => [
               f.num('s' + k, `Vorgang ${k} – erster Tag`, s[k], 0.5),
               f.num('e' + k, `Vorgang ${k} – letzter Tag`, e[k], 0.5),

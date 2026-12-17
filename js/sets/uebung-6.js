@@ -133,7 +133,17 @@
             ])}
               <p>Für den Transport berechnet die Spedition: Rollgeld zur Verladestation ${r1} EUR, Fracht ${fr} EUR und Rollgeld ab Entladestation ${r2} EUR, jeweils <strong>pro 100 Stück</strong>.</p>
               ${fig.table(['Lieferbedingung', 'Wer trägt die Transportkosten?'], [['frei Haus', 'alles der Verkäufer'], ['frachtfrei', 'Rollgeld bis Verladestation und Fracht: Verkäufer · Rollgeld ab Entladestation: Käufer'], ['ab Werk', 'alles der Käufer']])}
-              <p>Ermitteln Sie die Bezugspreise je Notebook.</p>`,
+              <p>Ermitteln Sie die Bezugspreise je Notebook. Tragen Sie die Beträge in EUR in das Kalkulationsschema ein.</p>`,
+            // Kalkulationsschema: offene Werte werden direkt in der Tabelle eingetragen
+            figure: fig.table(['Kalkulation je Stück', ...names], [
+              ['Listeneinkaufspreis', ...V.map((v) => e(v.L))],
+              ['− Lieferantenrabatt', ...V.map((v, i) => (i === 2 ? '<span data-slot="r3"></span>' : e(v.R)))],
+              ['= Zieleinkaufspreis', ...V.map((v, i) => (i === 2 ? '<span data-slot="z3"></span>' : e(v.Z)))],
+              ['− Lieferantenskonto', ...V.map((v, i) => (i === 2 ? '<span data-slot="s3"></span>' : e(v.S)))],
+              ['= Bareinkaufspreis', ...V.map((v, i) => (i === 2 ? '<span data-slot="b3"></span>' : e(v.B)))],
+              ['+ Bezugskosten', ...V.map((v, i) => `<span data-slot="bk${i}"></span>`)],
+              ['= <strong>Bezugspreis</strong>', ...V.map((v, i) => `<span data-slot="bp${i}"></span>`)],
+            ], 'data nwa'),
             fields: [
               f.num('r3', `${names[2]}: Lieferantenrabatt`, V[2].R / 100, 1, { unit: 'EUR', tol: 0.01 }),
               f.num('z3', `${names[2]}: Zieleinkaufspreis`, V[2].Z / 100, 1, { unit: 'EUR', tol: 0.01 }),

@@ -190,3 +190,44 @@ document.addEventListener('keydown', (e) => {
 const keyHint = () => (window.matchMedia && window.matchMedia('(pointer: fine)').matches
   ? ' <span class="keyhint">Tastenkürzel: <kbd>←</kbd> <kbd>→</kbd> Aufgabe wechseln · <kbd>Enter</kbd> prüfen · <button type="button" class="linkbtn" data-keys>alle anzeigen (<kbd>?</kbd>)</button></span>' : '');
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-keys]')) shortcutsDialog(); });
+
+/* ------------------------------------------------------------ Saubere Zeilenumbrüche
+ * Nach jedem Neuzeichnen: Zahl und Einheit nicht trennen („5.400,00 EUR“, „16 GB“, „2 P.“)
+ * und lange Adressen/Prüfsummen in Code nur an sinnvollen Stellen umbrechen.
+ */
+const UNIT_RE = /(\d)[ ](%|‰|°C|€|EUR(?:\/\w+)?|Cent|[kMGTP]i?B(?:\/s)?|[kMGT]?bit(?:\/s)?|[kMGT]?Bit(?:\/s)?|Byte|[kMGT]?Hz|[mkMG]?W(?:h)?|V|A|mA|mAh|ms|µs|ns|s|min|h|Std\.|MP|dpi|ppi|Pixel|Seiten(?:\/\w+)?|Punkte?|P\.|Stunden|Minuten|Sekunden|Tage?n?|Wochen|Monate?n?|Jahre?n?|Arbeitstage?n?|Mitarbeitende?n?|Zoll|nm|mm|cm|m²|m(?:\/\w+)?|km|kg|Stück|Geräte?n?|Platten|Festplatten|Bit-Präfix|Kerne?n?|Threads|Zeichen|Benutzer|Lizenzen|Ports?|Hosts?|Subnetze?n?|Adressen|IP-Adressen)(?![A-Za-zÄÖÜäöüß0-9])/g;
+const NOFIX = 'textarea, script, style, input, select, option, .calc, .qabbr';
+const LONG_CODE = /^(?:[0-9a-f]{1,4}:){3,}[0-9a-f:\/]*$|^[0-9A-Fa-f]{20,}$/;
+
+function tidyText(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement && n.parentElement.closest(NOFIX) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const longCode = [];
+  let n;
+  while ((n = walker.nextNode())) {
+    const v = n.nodeValue;
+    if (/\d[ –]/.test(v)) {
+      // Zahl + Einheit zusammenhalten, Bereiche wie „1–4“ nicht am Strich trennen
+      const w = v.replace(UNIT_RE, '$1\u00A0$2').replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060');
+      if (w !== v) n.nodeValue = w;
+    }
+    const el = n.parentElement;
+    if (el.tagName === 'CODE' && !el.dataset.wrapped && el.childNodes.length === 1 && LONG_CODE.test(v.trim())) longCode.push(el);
+  }
+  // IPv6: nach jedem Doppelpunkt umbrechen dürfen; Hex-Ketten in Achtergruppen
+  longCode.forEach((el) => {
+    const t = el.textContent;
+    const pieces = t.includes(':') ? t.split(/(?<=:)/) : t.match(/.{1,8}/g);
+    el.textContent = '';
+    pieces.forEach((p, i) => { if (i) el.appendChild(document.createElement('wbr')); el.appendChild(document.createTextNode(p)); });
+    el.dataset.wrapped = '1';
+  });
+}
+let tidyQueued = false;
+new MutationObserver(() => {
+  if (tidyQueued) return;
+  tidyQueued = true;
+  requestAnimationFrame(() => { tidyQueued = false; tidyText(app); });
+}).observe(app, { childList: true, subtree: true });

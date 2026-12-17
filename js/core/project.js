@@ -38,10 +38,11 @@
   function netzplanTable(nodes, show, unit) {
     const esc = AP1.util.esc;
     const desc = nodes.some((n) => n.name);
-    return `<div class="table-wrap"><table class="data np-table${desc ? '' : ' np-nodesc'}"><thead><tr><th>Vorgang</th>${desc ? '<th>Beschreibung</th>' : ''}<th>Dauer${unit ? ' (' + unit + ')' : ''}</th><th>Vorgänger</th>${COLS.map((c) => `<th>${HEAD[c]}</th>`).join('')}</tr></thead><tbody>
+    return `<div class="table-wrap"><table class="data np-table${desc ? '' : ' np-nodesc'}"><thead><tr><th>Vorgang</th>${desc ? '<th>Beschreibung</th>' : ''}<th>Dauer${unit ? '&nbsp;(' + unit + ')' : ''}</th><th>Vorgänger</th>${COLS.map((c) => `<th>${HEAD[c]}</th>`).join('')}</tr></thead><tbody>
       ${nodes.map((n) => `<tr><td><strong>${esc(n.id)}</strong></td>${desc ? `<td>${esc(n.name || '')}</td>` : ''}<td>${n.dur}</td><td>${n.pred.join(', ') || '–'}</td>${COLS.map((c) => {
         const val = show(n.id, c);
-        return `<td class="${val === '?' ? 'np-open' : ''}">${val}</td>`;
+        // offene Zellen werden zu Eingabefeldern (data-slot), sofern die Teilaufgabe ein Feld „<spalte><vorgang>“ hat
+        return val === '?' ? `<td class="np-open"><span data-slot="${c}${esc(n.id)}"></span></td>` : `<td>${val}</td>`;
       }).join('')}</tr>`).join('')}
     </tbody></table></div>
     <p class="muted small">FAZ/FEZ = frühester Anfangs-/Endzeitpunkt · SAZ/SEZ = spätester Anfangs-/Endzeitpunkt · GP = Gesamtpuffer (SAZ − FAZ) · FP = freier Puffer (kleinster FAZ der Nachfolger − eigener FEZ)</p>`;

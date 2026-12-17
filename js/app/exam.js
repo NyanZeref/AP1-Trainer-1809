@@ -33,6 +33,13 @@ function kwHtml(fd, p, answer) {
   </div>`;
 }
 
+/** Beschriftung mit Punktangabe; das letzte Wort bleibt mit „1 P.“ zusammen, damit die Punkte nie allein in einer Zeile stehen. */
+function labelWithPts(fd) {
+  const lbl = esc(fd.label);
+  const i = lbl.lastIndexOf(' ');
+  return `${lbl.slice(0, i + 1)}<span class="nw">${lbl.slice(i + 1)} <span class="pts">${pts(fd.points)}&nbsp;P.</span></span>`;
+}
+
 function renderField(att, t, p, fd, checked) {
   const k = key(t, p, fd);
   const v = att.answers[k];
@@ -91,7 +98,7 @@ function renderField(att, t, p, fd, checked) {
     (fd.type === 'select' && Math.max(...fd.options.map((o) => o.length)) > 26) ||
     (fd.type === 'text' && String(fd.display || '').length > 24);
   return `<div class="fld fld-${fd.type}${wide ? ' wide' : ''}">
-    <${labelTag} class="fld-label" ${labelTag === 'label' ? `for="${id}"` : ''}>${esc(fd.label)} <span class="pts">${pts(fd.points)} P.</span></${labelTag}>
+    <${labelTag} class="fld-label" ${labelTag === 'label' ? `for="${id}"` : ''}>${labelWithPts(fd)}</${labelTag}>
     ${input}${fb}</div>`;
 }
 
@@ -122,7 +129,7 @@ function figureWithSlots(att, t, p, checked) {
   if (!p.figure) return { html: '', used };
   const html = p.figure.replace(SLOT_RE, (m, fid) => {
     const fd = p.fields.find((x) => x.id === fid && (x.type === 'number' || x.type === 'text'));
-    if (!fd) return '<strong>?</strong>';
+    if (!fd) return '<span class="slot-aux" title="Hilfswert – wird nicht bewertet">?</span>';
     used.add(fid);
     return renderSlot(att, t, p, fd, checked);
   });

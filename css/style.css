@@ -208,6 +208,11 @@ table.list td.actions { white-space: nowrap; }
 .prompt p { margin: .4rem 0; }
 .hint { color: var(--muted); font-style: italic; }
 .figure { margin: .75rem 0; }
+.nw { white-space: nowrap; }
+@media (max-width: 640px) {
+  table.data { font-size: .9em; }
+  table.data th, table.data td { padding: .35rem .45rem; }
+}
 .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 18px; margin-top: 1rem; }
 .fld.wide { grid-column: 1 / -1; }
 .fld-label { display: block; font-weight: 600; margin-bottom: .3rem; }
@@ -233,7 +238,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: .85; }
 .figure.has-slots table.data td:not(:first-child), .figure.has-slots table.data th:not(:first-child) { text-align: center; }
 .figure.has-slots .slot { justify-content: center; }
 @media (min-width: 641px) { .figure.has-slots table.data th { white-space: nowrap; } }
-.figure.has-slots table.data tr:last-child td { border-top: 2px solid var(--text); }
+.figure.has-slots table.nwa tr:last-child td { border-top: 2px solid var(--text); }
 .slot { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .slot input[type=text] { width: 4.6em; padding: .3rem .4rem; text-align: center; border-color: var(--accent); }
 .slot input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -242,6 +247,11 @@ input:disabled, select:disabled, textarea:disabled { opacity: .85; }
 .slot-mark { color: var(--ok); font-weight: 700; }
 .slot-fix { color: var(--ok); font-weight: 700; white-space: nowrap; }
 .slot-fix::before { content: "→ "; color: var(--muted); font-weight: 400; }
+.slot-aux { color: var(--muted); font-weight: 400; cursor: help; }
+table.gantt-in { width: auto; min-width: min(100%, 26rem); margin-top: .75rem; }
+.figure.has-slots table.np-table:not(.np-nodesc) td:nth-child(2) { text-align: left; }
+.figure.has-slots table.np-table .slot input[type=text] { width: 3.4em; padding: .3rem .2rem; }
+.figure.has-slots table.np-table th { white-space: normal; }
 @media (max-width: 640px) {
   .figure.has-slots table.data { font-size: .8em; }
   .figure.has-slots table.data th, .figure.has-slots table.data td { padding: .3rem .25rem; hyphens: manual; }

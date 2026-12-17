@@ -292,7 +292,11 @@
             id: 'a', label: 'a)',
             prompt: `<p>${n} neue Computer kosten zusammen <strong>${eur(amount)}</strong>. Sie werden über ein Ratendarlehen der Bank finanziert: Nominalzins <strong>${p} % pro Jahr</strong>, Laufzeit 36 Monate, Tilgung in gleich hohen Beträgen jeweils zum Jahresende.</p>
               <p>Ermitteln Sie für jedes Jahr Restschuld, Zinsen und Zahlung sowie die Summen.</p>`,
-            figure: fig.table(['Zeitraum', 'Restschuld zu Beginn', 'Zinsen', 'Tilgung', 'Zahlung'], [0, 1, 2].map((i) => [per(i), i === 0 ? eur(amount) : '?', '?', '?', '?']).concat([['Summe', '', '?', eur(amount), '?']])),
+            // Werte werden direkt in den Tilgungsplan eingetragen (Beträge in EUR)
+            figure: fig.table(['Zeitraum', 'Restschuld zu Beginn', 'Zinsen', 'Tilgung', 'Zahlung'], [0, 1, 2].map((i) => [per(i),
+              i === 0 ? eur(amount) : `<span data-slot="r${i + 1}"></span>`, `<span data-slot="z${i}"></span>`,
+              i === 0 ? '<span data-slot="t"></span>' : '<span class="muted">wie Jahr 1</span>', `<span data-slot="p${i}"></span>`])
+              .concat([['<strong>Summe</strong>', '', '<span data-slot="zs"></span>', eur(amount), '<span data-slot="ps"></span>']]), 'data nwa'),
             fields: [
               f.num('t', 'Tilgung pro Jahr', tilg, 1, { unit: 'EUR', tol: 0.01 }),
               f.num('r2', 'Restschuld Jahr 2', rest[1], 0.5, { unit: 'EUR', tol: 0.01 }),
