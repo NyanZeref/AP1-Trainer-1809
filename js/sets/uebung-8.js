@@ -154,7 +154,9 @@
 
   // ---------------------------------------------------------------- Aufgabe 3
   const OSI_NAMES = ['Anwendungsschicht', 'Darstellungsschicht', 'Sitzungsschicht', 'Transportschicht', 'Vermittlungsschicht', 'Sicherungsschicht', 'Bitübertragungsschicht'];
-  const PROTO = ['DNS / DHCP / HTTP', 'TCP / UDP', 'IPv4 / IPv6', 'Ethernet / WLAN (IEEE 802.11)'];
+  // Die ersten vier sind Lösungen bzw. die Vorgabe (Schicht 7, 4, 3, 2); dahinter Ablenker aus anderen Schichten
+  const PROTO = ['DNS / DHCP / HTTP', 'TCP / UDP', 'IPv4 / IPv6', 'Ethernet / WLAN (IEEE 802.11)',
+    'JPEG / MPEG / ASCII', 'NetBIOS / RPC', '1000BASE-T / RS-232'];
   const ADDR = ['Ports', 'IP-Adressen', 'MAC-Adressen', 'keine'];
 
   const task3 = {
@@ -214,6 +216,15 @@
               f.select('a2', 'Schicht 2 – Adressen', osiA, osiA.indexOf(ADDR[2]), 0.5),
               f.free('err', 'Je ein möglicher Fehler für Schicht 7, 3 und 2', 1.5, ul(['7: Server falsch konfiguriert, Dienst (z. B. DNS) nicht erreichbar', '3: falsche oder fehlende IP-Adresse, falsches Gateway', '2: Netzwerkkarte bzw. WLAN-Adapter defekt oder Treiberproblem, MAC-Filter']), { rows: 3 }),
             ],
+            explanation: fig.table(['Schicht', 'Name', 'typische Protokolle/Standards', 'Adressen'], [
+              ['7', 'Anwendungsschicht', 'DNS, DHCP, HTTP', '–'],
+              ['6', 'Darstellungsschicht', 'JPEG, MPEG, ASCII (Datenformate)', '–'],
+              ['5', 'Sitzungsschicht', 'NetBIOS, RPC', '–'],
+              ['4', 'Transportschicht', 'TCP, UDP', 'Ports'],
+              ['3', 'Vermittlungsschicht', 'IPv4, IPv6', 'IP-Adressen'],
+              ['2', 'Sicherungsschicht', 'Ethernet, WLAN (IEEE 802.11)', 'MAC-Adressen'],
+              ['1', 'Bitübertragungsschicht', '1000BASE-T, RS-232 (Kabel, Stecker, Signale)', '–'],
+            ]) + '<p>Eselsbrücke von Schicht 1 nach 7: <em>„Bitte Sende Vierzig Teure Socken Per Anhalter“</em> (Bitübertragung, Sicherung, Vermittlung, Transport, Sitzung, Präsentation/Darstellung, Anwendung).</p>',
           },
           {
             id: 'd', label: 'd)',
