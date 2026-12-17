@@ -97,9 +97,11 @@ function renderField(att, t, p, fd, checked) {
   const wide = fd.type === 'free' || fd.type === 'multi' || fd.wide ||
     (fd.type === 'select' && Math.max(...fd.options.map((o) => o.length)) > 26) ||
     (fd.type === 'text' && String(fd.display || '').length > 24);
-  return `<div class="fld fld-${fd.type}${wide ? ' wide' : ''}">
+  // Lange Beschriftung (Aussage, Frage): eigene Zeile, Text links und Eingabe rechts
+  const row = !wide && fd.label.length > 45;
+  return `<div class="fld fld-${fd.type}${wide ? ' wide' : ''}${row ? ' wide fld-row' : ''}">
     <${labelTag} class="fld-label" ${labelTag === 'label' ? `for="${id}"` : ''}>${labelWithPts(fd)}</${labelTag}>
-    ${input}${fb}</div>`;
+    <div class="fld-body">${input}${fb}</div></div>`;
 }
 
 /**
