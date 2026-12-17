@@ -52,6 +52,10 @@ function rowLayout(p) {
   const long = narrow.filter((fd) => fd.label.length > LONG_LABEL).length;
   return long > 0 && long * 2 >= narrow.length;
 }
+/** Steht in der Teilaufgabe eine breite Auswahl/Textzeile (Beschriftung oben), wird alles untereinander gesetzt. */
+function stackLayout(p) {
+  return p.fields.some((fd) => (fd.type === 'select' || fd.type === 'text') && isWideField(fd));
+}
 
 function renderField(att, t, p, fd, checked) {
   const k = key(t, p, fd);
@@ -110,8 +114,10 @@ function renderField(att, t, p, fd, checked) {
   const wide = isWideField(fd);
   // Lange Beschriftungen (Aussagen, Fragen): eigene Zeile, Text links und Eingabe rechts –
   // einheitlich für die ganze Teilaufgabe, damit nicht Raster und Zeilen gemischt werden
-  const row = !wide && rowLayout(p);
-  return `<div class="fld fld-${fd.type}${wide ? ' wide' : ''}${row ? ' wide fld-row' : ''}">
+  const long = !wide && rowLayout(p);
+  const stack = long && stackLayout(p);
+  const row = long && !stack;
+  return `<div class="fld fld-${fd.type}${wide || stack ? ' wide' : ''}${row ? ' wide fld-row' : ''}">
     <${labelTag} class="fld-label" ${labelTag === 'label' ? `for="${id}"` : ''}>${labelWithPts(fd)}</${labelTag}>
     <div class="fld-body">${input}${fb}</div></div>`;
 }
