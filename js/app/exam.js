@@ -40,6 +40,19 @@ function labelWithPts(fd) {
   return `${lbl.slice(0, i + 1)}<span class="nw">${lbl.slice(i + 1)} <span class="pts">${pts(fd.points)}&nbsp;P.</span></span>`;
 }
 
+const LONG_LABEL = 45;
+function isWideField(fd) {
+  return fd.type === 'free' || fd.type === 'multi' || !!fd.wide ||
+    (fd.type === 'select' && Math.max(...fd.options.map((o) => o.length)) > 26) ||
+    (fd.type === 'text' && String(fd.display || '').length > 24);
+}
+/** Zeilen-Darstellung, wenn mindestens die Hälfte der schmalen Felder eine lange Beschriftung hat. */
+function rowLayout(p) {
+  const narrow = p.fields.filter((fd) => !isWideField(fd));
+  const long = narrow.filter((fd) => fd.label.length > LONG_LABEL).length;
+  return long > 0 && long * 2 >= narrow.length;
+}
+
 function renderField(att, t, p, fd, checked) {
   const k = key(t, p, fd);
   const v = att.answers[k];
@@ -94,11 +107,10 @@ function renderField(att, t, p, fd, checked) {
   }
 
   const labelTag = fd.type === 'multi' ? 'div' : 'label';
-  const wide = fd.type === 'free' || fd.type === 'multi' || fd.wide ||
-    (fd.type === 'select' && Math.max(...fd.options.map((o) => o.length)) > 26) ||
-    (fd.type === 'text' && String(fd.display || '').length > 24);
-  // Lange Beschriftung (Aussage, Frage): eigene Zeile, Text links und Eingabe rechts
-  const row = !wide && fd.label.length > 45;
+  const wide = isWideField(fd);
+  // Lange Beschriftungen (Aussagen, Fragen): eigene Zeile, Text links und Eingabe rechts –
+  // einheitlich für die ganze Teilaufgabe, damit nicht Raster und Zeilen gemischt werden
+  const row = !wide && rowLayout(p);
   return `<div class="fld fld-${fd.type}${wide ? ' wide' : ''}${row ? ' wide fld-row' : ''}">
     <${labelTag} class="fld-label" ${labelTag === 'label' ? `for="${id}"` : ''}>${labelWithPts(fd)}</${labelTag}>
     <div class="fld-body">${input}${fb}</div></div>`;
