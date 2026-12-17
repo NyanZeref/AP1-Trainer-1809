@@ -761,3 +761,39 @@ kbd { display: inline-block; min-width: 1.5em; padding: .05em .4em; border: 1px 
   .score-badge { width: 5rem; height: 5rem; } .score-badge b { font-size: 2.1rem; }
   .score-head { gap: 12px 14px; }
 }
+
+/* ------------------------------------------------------------ Startseite (#/start, erster Besuch) */
+.start { max-width: 960px; margin: 0 auto; }
+.start h2 { font-size: 1.3rem; margin: 0 0 .8rem; }
+.start-hero { text-align: center; padding: 2.2rem 1rem 1.8rem; margin: .5rem 0 1.4rem; border-radius: 16px;
+  background: radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--surface)) 0%, var(--surface) 70%);
+  border: 1px solid var(--border); }
+.start-hero h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 .7rem; letter-spacing: -.01em; }
+.start-lead { font-size: 1.12rem; max-width: 40em; margin: 0 auto 1.4rem; color: var(--muted); }
+.start-lead strong { color: var(--text); }
+.start-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.btn.big { padding: .8rem 1.6rem; font-size: 1.08rem; min-width: 14rem; }
+.start-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.start-chips li { font-size: .88rem; font-weight: 600; padding: .3rem .75rem; border-radius: 999px; background: var(--ok-bg); color: var(--ok); white-space: nowrap; }
+.start-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 1.8rem; }
+.start-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.start-card h3 { margin: .35rem 0 .3rem; font-size: 1.1rem; }
+.start-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+.start-card p strong { color: var(--text); }
+.start-ico { font-size: 1.5rem; line-height: 1; }
+.start-block { margin-bottom: 1.8rem; }
+.start-feats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
+.start-feats li { display: flex; gap: 12px; align-items: flex-start; }
+.start-feats li .start-ico { font-size: 1.35rem; margin-top: .1rem; }
+.start-feats strong { display: block; }
+.start-feats li > div > span { display: block; color: var(--muted); font-size: .94rem; }
+.start-privacy { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ok); border-radius: var(--radius); padding: 1rem 1.2rem .4rem; margin-bottom: 1.8rem; }
+.start-privacy .info-checks { margin: 0 0 .6rem; }
+.start-steps { margin-bottom: 0; }
+.start-final { text-align: center; padding: .6rem 0 1rem; }
+.start-final p { max-width: 42em; margin: 1rem auto 0; }
+@media (max-width: 760px) {
+  .start-hero { padding: 1.5rem .8rem 1.3rem; }
+  .start-cards, .start-feats { grid-template-columns: 1fr; }
+  .btn.big { min-width: 0; width: 100%; }
+}

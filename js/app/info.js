@@ -57,7 +57,7 @@ function renderInfo() {
 
       <h2>Fehler melden & Feedback</h2>
       <p>Unter jeder gelösten Teilaufgabe steht der Link <strong>„Fehler in dieser Teilaufgabe melden“</strong>. Er öffnet auf GitHub eine vorausgefüllte Meldung mit Aufgabe und Variante, damit sich der Fehler genau nachstellen lässt. Ihre Antworten und persönliche Daten werden dabei <strong>nicht</strong> übernommen, und es wird nichts automatisch gesendet – Sie sehen die Meldung vorher und schicken sie selbst ab.</p>
-      <p>Für Meldungen ist ein kostenloses GitHub-Konto nötig; dort gelten die Datenschutzbestimmungen von GitHub. Allgemeines Feedback und Ideen sind ebenfalls willkommen: <a href="https://github.com/NyanZeref/AP1-Trainer/issues" target="_blank" rel="noopener">github.com/NyanZeref/AP1-Trainer/issues</a></p>
+      <p>Für Meldungen ist ein kostenloses GitHub-Konto nötig; dort gelten die Datenschutzbestimmungen von GitHub. Allgemeines Feedback und Ideen sind ebenfalls willkommen: <a href="https://github.com/NyanZeref/AP1-Trainer-1809/issues" target="_blank" rel="noopener">github.com/NyanZeref/AP1-Trainer-1809/issues</a></p>
 
       <p class="muted small">Stand dieser Hinweise: 30.11.2026</p>
       <p><a class="btn" href="#/">← Zurück zur Übersicht</a></p>

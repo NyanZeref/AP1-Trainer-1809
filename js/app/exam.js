@@ -185,7 +185,7 @@ function renderPart(att, t, p, forceChecked) {
  * Vorausgefüllte Fehlermeldung auf GitHub. Enthält nur, was zum Nachstellen nötig ist
  * (Aufgabensatz, Aufgabe, Teilaufgabe, Variante) – keine Antworten, keine persönlichen Daten.
  */
-const ISSUES_URL = 'https://github.com/NyanZeref/AP1-Trainer/issues';
+const ISSUES_URL = 'https://github.com/NyanZeref/AP1-Trainer-1809/issues';
 
 function reportUrl(att, t, p) {
   const set = AP1.getSet(att.setId) || { title: att.setId };

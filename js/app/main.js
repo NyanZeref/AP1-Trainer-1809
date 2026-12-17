@@ -13,6 +13,7 @@ function route() {
   if (trackEnd()) save();
   const h = location.hash || '#/';
   if (h === '#/info') { renderInfo(); window.scrollTo(0, 0); return; }
+  if (h === '#/start') { renderStart(); window.scrollTo(0, 0); return; }
   const g = h.match(/^#\/g\/([^/]+)\/([0-9a-z]{1,7})(?:\/(exam|practice))?$/i);
   if (g) { renderGroup(decodeURIComponent(g[1]), parseInt(g[2], 36), g[3] || ''); window.scrollTo(0, 0); return; }
   if (h.startsWith('#/quiz')) {
@@ -26,6 +27,8 @@ function route() {
     if (!att || !getInstance(att)) { location.hash = '#/verlauf'; return; }
     if (m[1] === 'a' && !att.finishedAt) renderAttempt(att);
     else renderResult(att);
+  } else if (h === '#/' && isFirstVisit()) {
+    renderStart(); // erster Besuch: zuerst die Vorstellung
   } else {
     renderHome();
   }
@@ -123,6 +126,13 @@ app.addEventListener('click', (e) => {
     e.preventDefault();
     const list = document.getElementById('prueflist');
     if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const go = e.target.closest('a[data-act="start-go"]');
+  if (go) {
+    // Startseite verlassen: ab jetzt führt #/ direkt zur Übersicht
+    markStartSeen();
+    if (go.getAttribute('href') === (location.hash || '#/')) { e.preventDefault(); route(); }
     return;
   }
   const el = e.target.closest('[data-act]');

@@ -19,7 +19,7 @@ const LOGO_SVG = '<svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="tru
 /** Kopfbereich mit Reitern – wird auch vom Quiz verwendet. */
 AP1.nav = function (active) {
   return `<header class="topnav">
-    <a class="brand" href="#/">${LOGO_SVG}<span>AP1-Trainer</span><span class="netbadge" title="Keine Internetverbindung – die App läuft aus dem Offline-Speicher">offline</span></a>
+    <a class="brand" href="#/start" title="Startseite">${LOGO_SVG}<span>AP1-Trainer</span><span class="netbadge" title="Keine Internetverbindung – die App läuft aus dem Offline-Speicher">offline</span></a>
     <nav class="maintabs">${TABS.map(([href, label]) => `<a href="${href}" class="${href === active ? 'active' : ''}">${label}</a>`).join('')}</nav>
     ${displayBtn()}
   </header>`;
