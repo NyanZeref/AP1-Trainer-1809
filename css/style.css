@@ -230,6 +230,9 @@ input:disabled, select:disabled, textarea:disabled { opacity: .85; }
 
 /* Eingabefelder direkt in Tabellen (z. B. Nutzwertanalyse) */
 .figure.has-slots table.data td { vertical-align: middle; }
+.figure.has-slots table.data td:not(:first-child), .figure.has-slots table.data th:not(:first-child) { text-align: center; }
+.figure.has-slots .slot { justify-content: center; }
+@media (min-width: 641px) { .figure.has-slots table.data th { white-space: nowrap; } }
 .figure.has-slots table.data tr:last-child td { border-top: 2px solid var(--text); }
 .slot { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .slot input[type=text] { width: 4.6em; padding: .3rem .4rem; text-align: center; border-color: var(--accent); }
