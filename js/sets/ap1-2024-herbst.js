@@ -321,7 +321,7 @@
           },
           {
             id: 'bc', label: 'bc)',
-            prompt: '<p>Sie schlagen vor, die HDD der Notebooks durch eine SSD zu ersetzen. Nennen Sie drei Vorteile einer SSD.</p>',
+            prompt: '<p>Im Lager stehen noch einige ältere Notebooks mit Festplatte (HDD), die als Ersatzgeräte dienen sollen. Sie schlagen vor, die HDD durch eine SSD zu ersetzen. Nennen Sie drei Vorteile einer SSD.</p>',
             fields: [f.free('ssd', 'Ihre Antwort', 3, ul(['Deutlich schnellere Zugriffszeiten und Übertragungsraten', 'Kürzere Start- und Ladezeiten', 'Unempfindlich gegen Stöße (keine beweglichen Teile)', 'Geräuschlos', 'Geringerer Stromverbrauch, längere Akkulaufzeit', 'Leichter und kompakter']), { rows: 3 })],
           },
           {

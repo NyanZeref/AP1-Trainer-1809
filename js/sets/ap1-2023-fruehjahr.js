@@ -21,8 +21,8 @@
   // Punkte 1–4 je Kriterium, begründbar aus den Gerätedaten
   const CRIT = [
     ['Platzbedarf', [2, 3, 4, 1], 'Thin-Client ist am kleinsten, All-in-One hat alles im Monitor, das Notebook braucht ein Dock, der Desktop-PC ist am größten.'],
-    ['Ergonomie', [2, 1, 4, 3], 'Thin-Client und Desktop werden mit großem externem Monitor betrieben, Notebook-Display und kleiner All-in-One-Bildschirm sind ungünstiger.'],
-    ['Performance', [3, 1, 2, 4], 'Desktop: schnellste CPU und meiste RAM. All-in-One: schwacher Prozessor, 4 GB RAM und HDD.'],
+    ['Ergonomie', [2, 1, 4, 3], 'Thin-Client und Desktop werden mit einem ergonomischen, höhenverstellbaren externen Monitor betrieben. Das Notebook-Display ist klein, der All-in-One-Bildschirm lässt sich meist nur neigen, nicht in der Höhe verstellen.'],
+    ['Performance', [3, 1, 2, 4], 'Desktop: schnellster Prozessor und meiste RAM. All-in-One: Einstiegsprozessor und nur 8 GB fest verlöteter RAM.'],
     ['Verfügbarkeit', [4, 2, 1, 3], 'Das Notebook funktioniert auch ohne Netz und Server, der Thin-Client fällt ohne Server komplett aus.'],
     ['Kosten für Wartung und Erweiterung', [2, 1, 4, 3], 'Thin-Clients werden zentral gewartet. All-in-One-Geräte lassen sich kaum aufrüsten.'],
     ['Preis', [1, 3, 4, 2], 'Reihenfolge nach Gesamtpreis inkl. nötigem Zubehör: Thin-Client am günstigsten, Notebook am teuersten.'],
@@ -46,11 +46,11 @@
       const tbl = fig.table(['Kriterium', 'Gewichtung', ...DEV].map(fig.shy), CRIT.map((c, k) => [fig.shy(c[0]), W[k] + ' %', ...DEV.map((_, d) => cell(k, d))])
         .concat([[`<strong>${fig.shy('Summe gewichtete Punkte')}</strong>`, '100 %', ...DEV.map((_, d) => `<span data-slot="s${d}"></span>`)]]), 'data nwa');
       const specs = fig.table(['Modell', 'Ausstattung', 'Preis'], [
-        ['Notebook mit Dockingstation', '14" Full HD, Core i5 (Mobil), 8 GB RAM, 256 GB SSD, Webcam', eur(rng.step(1250, 1550, 10))],
-        ['All-in-One-PC', '17" Full HD, Core i3, 4 GB RAM, 500 GB HDD, WLAN', eur(rng.step(520, 640, 10))],
-        ['Thin-Client', 'Kompaktgerät, 1,5-GHz-Prozessor, Arbeit auf dem Terminalserver', eur(rng.step(220, 290, 5))],
-        ['Desktop-PC', 'Core i5 Sechskern, 16 GB RAM, 256 GB SSD, Thunderbolt', eur(rng.step(560, 640, 10))],
-        ['Zubehör', '24"-Monitor (ergonomisch), Tastatur und Maus', `${eur(rng.step(170, 210, 5))} / ${eur(rng.step(25, 45, 1))}`],
+        ['Notebook mit Dockingstation', '14" WUXGA, Core Ultra 5 (Mobil), 16 GB RAM, 512 GB SSD, Webcam', eur(rng.step(1150, 1450, 10))],
+        ['All-in-One-PC', '23,8" Full HD, Core i3, 8 GB RAM (verlötet), 256 GB SSD, WLAN', eur(rng.step(650, 780, 10))],
+        ['Thin-Client', 'Kompaktgerät, stromsparender Vierkernprozessor, 8 GB RAM, Arbeit auf dem Terminalserver', eur(rng.step(260, 340, 5))],
+        ['Desktop-PC', 'Core Ultra 7, 32 GB RAM, 1 TB SSD, Thunderbolt 4', eur(rng.step(780, 920, 10))],
+        ['Zubehör', '24"-Monitor (höhenverstellbar), Tastatur und Maus', `${eur(rng.step(170, 210, 5))} / ${eur(rng.step(25, 45, 1))}`],
       ]);
       return {
         intro: `<p>Die ${ctx.f.name} ersetzt ihr Großraumbüro mit festen Plätzen durch flexible Arbeitsplätze (Desk-Sharing). Dafür werden vier Rechnermodelle verglichen.</p>${specs}`,

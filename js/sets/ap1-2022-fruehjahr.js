@@ -171,7 +171,7 @@
       const gw = s.firstHost;
       const mac = net.randomMac(rng);
       const ll = 'fe80::' + net.groupsShort([rng.int(0x1000, 0xffff), rng.int(0x1000, 0xffff), rng.int(0x1000, 0xffff), rng.int(0x1000, 0xffff)]);
-      const rate = rng.pick([144, 300, 433, 866]);
+      const rate = rng.pick([433, 866, 1201, 2402]);
       const ssid = rng.pick(['FIRMA-INTERN', 'Office-WLAN', 'Verwaltung-5G']);
       const l1Opts = ['Signalqualität', 'Übertragungsrate', 'IPv4-Konnektivität', 'Kennung (SSID)', 'Dauer'];
       const ipF = (id, label, ans, pts) => f.text(id, label, pts, { check: (v) => net.normIpv4(v) === ans, display: ans, placeholder: 'a.b.c.d' });
