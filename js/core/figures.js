@@ -121,7 +121,7 @@
       <line x1="${x}" y1="${y + 4}" x2="${x + 11}" y2="${y + 20}"/></g>${svgText(x, y + 40, t)}`;
     const inc = (x1, y1, x2, y2, lx, ly, anchor) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="uc-line" stroke-dasharray="5 4" marker-end="url(#uc-arr)"/>
       <text x="${lx}" y="${ly}" class="uc-small" text-anchor="${anchor}">«include»</text>`;
-    return `<svg viewBox="0 0 720 420" class="fig-uml" role="img" aria-label="UML-Anwendungsfalldiagramm">
+    return `<div class="fig-scroll"><svg viewBox="0 0 720 420" class="fig-uml" role="img" aria-label="UML-Anwendungsfalldiagramm">
       <defs><marker id="uc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
       <rect x="120" y="10" width="480" height="400" rx="4" class="uc-line"/>
@@ -130,7 +130,7 @@
       <g class="uc-line"><line x1="74" y1="203" x2="130" y2="215"/><line x1="651" y1="163" x2="570" y2="130"/>
         <line x1="651" y1="168" x2="570" y2="215"/><line x1="651" y1="298" x2="570" y2="295"/></g>
       ${actor(60, 215, L.A)}${actor(665, 175, L.B)}${actor(665, 310, L.C)}
-    </svg>`;
+    </svg></div>`;
   }
 
   // --- Gantt-Diagramm als Tabelle ------------------------------------------
@@ -157,7 +157,7 @@
       <line x1="${x}" y1="${y + 4}" x2="${x + 11}" y2="${y + 20}"/></g>${svgText(x, y + 40, t)}`;
     const inc = (x1, y1, x2, y2, lx, ly) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="uc-line" stroke-dasharray="5 4" marker-end="url(#ucg-arr)"/>
       <text x="${lx}" y="${ly}" class="uc-small" text-anchor="middle">«include»</text>`;
-    return `<svg viewBox="0 0 720 420" class="fig-uml" role="img" aria-label="UML-Anwendungsfalldiagramm mit Vererbung">
+    return `<div class="fig-scroll"><svg viewBox="0 0 720 420" class="fig-uml" role="img" aria-label="UML-Anwendungsfalldiagramm mit Vererbung">
       <defs><marker id="ucg-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker>
         <marker id="ucg-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
@@ -170,20 +170,20 @@
       <line x1="70" y1="288" x2="70" y2="200" class="uc-line" marker-end="url(#ucg-gen)"/>
       ${L.rel ? `<text x="88" y="250" class="uc-small" text-anchor="start">${esc(L.rel)}</text>` : ''}
       ${actor(70, 140, L.M)}${actor(70, 330, L.A)}
-    </svg>`;
+    </svg></div>`;
   }
 
   /** Netzwerkskizze: Router oben, Switch, drei Endgeräte. labels: { router, sw, d1, d2, d3 } (HTML erlaubt) */
   function topology(L) {
     const box = (x, y, w, h, title, body) => `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="topo-box"><strong>${title}</strong>${body}</div></foreignObject>`;
-    return `<svg viewBox="0 0 760 420" class="fig-topo" role="img" aria-label="Netzwerkskizze">
+    return `<div class="fig-scroll"><svg viewBox="0 0 760 420" class="fig-topo" role="img" aria-label="Netzwerkskizze">
       <g class="uc-line"><line x1="380" y1="80" x2="380" y2="170"/><line x1="380" y1="205" x2="130" y2="300"/><line x1="380" y1="205" x2="380" y2="300"/><line x1="380" y1="205" x2="630" y2="300"/></g>
       <rect x="345" y="30" width="70" height="50" rx="25" class="topo-dev"/><text x="380" y="60" text-anchor="middle" class="topo-ico">R</text>
       <rect x="335" y="170" width="90" height="35" rx="4" class="topo-dev"/><text x="380" y="193" text-anchor="middle" class="topo-ico">SW</text>
       <rect x="95" y="300" width="70" height="30" rx="4" class="topo-dev"/><rect x="345" y="300" width="70" height="30" rx="4" class="topo-dev"/><rect x="595" y="300" width="70" height="30" rx="4" class="topo-dev"/>
       ${box(430, 10, 320, 80, 'Router', L.router)}${box(435, 140, 320, 80, 'Switch', L.sw)}
       ${box(5, 335, 250, 85, L.n1, L.d1)}${box(255, 335, 250, 85, L.n2, L.d2)}${box(505, 335, 250, 85, L.n3, L.d3)}
-    </svg>`;
+    </svg></div>`;
   }
 
   /**

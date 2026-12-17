@@ -204,10 +204,11 @@ function tidyText(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => (n.parentElement && n.parentElement.closest(NOFIX) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
   });
-  const longCode = [];
+  const longCode = [], marks = [];
   let n;
   while ((n = walker.nextNode())) {
     const v = n.nodeValue;
+    if (MARK_RE.test(v)) marks.push(n);
     if (/\d[ –]/.test(v)) {
       // Zahl + Einheit zusammenhalten, Bereiche wie „1–4“ nicht am Strich trennen
       const w = v.replace(UNIT_RE, '$1\u00A0$2').replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060');
@@ -224,6 +225,47 @@ function tidyText(root) {
     pieces.forEach((p, i) => { if (i) el.appendChild(document.createElement('wbr')); el.appendChild(document.createTextNode(p)); });
     el.dataset.wrapped = '1';
   });
+  marks.forEach(markify);
+}
+
+/*
+ * Kreisziffern ①–⑳ kommen je nach Schrift winzig aus der Ersatzschrift.
+ * Im Text werden sie zu einem Abzeichen (<span class="mk">), in SVG-Grafiken zu Kreis + Ziffer.
+ */
+const MARK_RE = /[\u2460-\u2473]/;
+const markNum = (c) => String(c.codePointAt(0) - 0x245F);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function markify(node) {
+  const el = node.parentElement;
+  if (!el || !node.isConnected) return;
+  const v = node.nodeValue;
+  if (el.closest('svg') && !el.closest('foreignObject')) {
+    const t = el.closest('text');
+    if (!t || v.trim().length !== 1) return; // nur Felder, die allein aus der Markierung bestehen
+    const pos = el.tagName === 'tspan' ? el : t;
+    const x = Number(pos.getAttribute('x')), y = Number(pos.getAttribute('y'));
+    const mid = /middle|central/.test(t.getAttribute('dominant-baseline') || '');
+    const cx = t.getAttribute('text-anchor') === 'start' ? x + 12 : x, cy = mid ? y : y - 4;
+    const c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 12); c.setAttribute('class', 'svg-mk-c');
+    t.parentNode.insertBefore(c, t);
+    ['x', 'y'].forEach((a) => el !== t && el.removeAttribute(a));
+    t.setAttribute('x', cx); t.setAttribute('y', cy);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'central');
+    t.classList.add('svg-mk');
+    node.nodeValue = markNum(v.trim());
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  v.split(/([\u2460-\u2473])/).forEach((part, i) => {
+    if (!part) return;
+    if (i % 2) {
+      const s = document.createElement('span');
+      s.className = 'mk'; s.textContent = markNum(part); s.setAttribute('aria-label', 'Markierung ' + markNum(part));
+      frag.appendChild(s);
+    } else frag.appendChild(document.createTextNode(part));
+  });
+  el.replaceChild(frag, node);
 }
 let tidyQueued = false;
 new MutationObserver(() => {

@@ -321,17 +321,25 @@ table.np-table td, table.np-table th { text-align: center; }
 table.np-table:not(.np-nodesc) td:nth-child(2) { text-align: left; }
 table.np-table td.np-open { background: var(--part-bg); color: var(--part); font-weight: 700; }
 .fig-uml .uc-tri { fill: var(--surface); stroke: currentColor; stroke-width: 1.5; }
+/* Grafiken auf dem Handy nicht unlesbar klein skalieren: Mindestbreite, seitlich wischen */
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) { .fig-scroll > svg { min-width: 600px; } .fig-scroll > svg.fig-topo { min-width: 700px; } }
 .fig-topo { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; color: var(--text); }
 .fig-topo .uc-line { stroke: currentColor; stroke-width: 2; }
 .fig-topo .topo-dev { fill: var(--surface-2); stroke: currentColor; stroke-width: 1.5; }
 .fig-topo .topo-ico { fill: currentColor; font: 700 14px system-ui, sans-serif; }
-.topo-box { font: 13px/1.35 system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; height: 100%; box-sizing: border-box; overflow: hidden; }
+.topo-box { font: 14px/1.35 system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; height: 100%; box-sizing: border-box; overflow: hidden; }
 .topo-box strong { display: block; }
-.topo-box code { font-size: .75rem; background: none; padding: 0; }
+.topo-box code { font-size: .85em; background: none; padding: 0; }
 .nsd { border: 2px solid currentColor; max-width: 620px; font: .92rem/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--surface); }
 .nsd-row { border-top: 1px solid currentColor; padding: .35rem .6rem; min-height: 1.9rem; }
 .nsd > .nsd-row:first-child { border-top: 0; }
-.nsd-mark { font: 700 1.25rem/1 system-ui, "Segoe UI Symbol", sans-serif; }
+.nsd-mark { font-weight: 700; }
+/* Markierungen ①, ② … als gut lesbares Abzeichen */
+.mk { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .2em; border: 2px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font: 700 .85em/1 system-ui, "Segoe UI", sans-serif; vertical-align: .05em; margin: 0 .1em; box-sizing: border-box; }
+.svg-mk-c { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+svg text.svg-mk, svg text.svg-mk tspan { font: 700 14px system-ui, "Segoe UI", sans-serif; fill: var(--accent); }
 .nsd-title { font-weight: 700; background: var(--surface-2); }
 .nsd-loop { border-top: 1px solid currentColor; }
 .nsd-loop > .nsd-cond { border-top: 0; }
