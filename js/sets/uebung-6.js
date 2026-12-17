@@ -275,6 +275,12 @@
       const lim = rng.step(50000, 250000, 10000);
       const garage = rng.chance(0.5);
       const typ = rng.pick([null, 'SUV', 'Cabriolet', 'Limousine']);
+      // Reihenfolge der Methoden-Fragen mischen, damit die Antworten nicht immer an denselben Listenplätzen liegen
+      const whereQs = rng.shuffle([
+        f.select('aus', 'Wohin gehört auszahlen()?', where, 0, 1),
+        f.select('get', 'Wohin gehört getLagebewertung()?', where, 2, 0.5),
+        f.select('rw', 'Wohin gehört restwertBerechnen()?', where, 3, 1),
+      ]);
 
       return {
         intro: `<p>Die ${ctx.f.name} will Schadensfälle künftig schnell online regulieren lassen. Dafür soll ein KI-gestützter Chatbot eingesetzt werden.</p>`,
@@ -309,9 +315,7 @@
               f.multi('sup', 'Welche Attribute gehören in die Oberklasse?', aOpts, ids(['Neupreis', 'Baujahr', 'Schadenshöhe']), 2),
               f.multi('kfz', 'Welche Attribute bleiben nur in KFZ?', aOpts, ids(['Hersteller', 'Typschlüssel', 'Laufleistung']), 1.5),
               f.multi('imm', 'Welche Attribute bleiben nur in Immobilie?', aOpts, ids(['Wohnfläche', 'Lagebewertung']), 1),
-              f.select('aus', 'Wohin gehört auszahlen()?', where, 0, 1),
-              f.select('get', 'Wohin gehört getLagebewertung()?', where, 2, 0.5),
-              f.select('rw', 'Wohin gehört restwertBerechnen()?', where, 3, 1),
+              ...whereQs,
             ],
             explanation: '<p>Gemeinsame Attribute und die gleich funktionierende Methode auszahlen() kommen in die Oberklasse. KFZ und Immobilie erben davon (Pfeil mit hohler Spitze zur Oberklasse). restwertBerechnen() wird unterschiedlich umgesetzt und steht deshalb in den Unterklassen. Zulässig ist auch eine abstrakte Methode in der Oberklasse, die in den Unterklassen überschrieben wird (Polymorphie).</p>',
           },

@@ -175,6 +175,8 @@
       const ssid = rng.pick(['FIRMA-INTERN', 'Office-WLAN', 'Verwaltung-5G']);
       const l1Opts = ['Signalqualität', 'Übertragungsrate', 'IPv4-Konnektivität', 'Kennung (SSID)', 'Dauer'];
       const ipF = (id, label, ans, pts) => f.text(id, label, pts, { check: (v) => net.normIpv4(v) === ans, display: ans, placeholder: 'a.b.c.d' });
+      // Auswahllisten der OSI-Tabelle mischen – in Schichtreihenfolge würde die Liste die Lösung verraten
+      const osiN = rng.shuffle(OSI_NAMES), osiP = rng.shuffle(PROTO), osiA = rng.shuffle(ADDR);
 
       return {
         intro: '<p>Sie richten für ein Notebook den Zugang zum Firmen-WLAN ein (WPA2/WPA3-Personal, also mit Pre-Shared Key).</p>',
@@ -201,15 +203,15 @@
               ['<strong>1</strong>', '<span data-slot="n1"></span>', '–', '–'],
             ], 'data osi-in'),
             fields: [
-              f.select('n7', 'Schicht 7 – Name', OSI_NAMES, 0, 0.5),
-              f.select('n3', 'Schicht 3 – Name', OSI_NAMES, 4, 0.5),
-              f.select('n2', 'Schicht 2 – Name', OSI_NAMES, 5, 0.5),
-              f.select('n1', 'Schicht 1 – Name', OSI_NAMES, 6, 0.5),
-              f.select('p7', 'Schicht 7 – Protokolle', PROTO, 0, 0.5),
-              f.select('p3', 'Schicht 3 – Protokolle', PROTO, 2, 0.5),
-              f.select('p2', 'Schicht 2 – Protokolle', PROTO, 3, 0.5),
-              f.select('a3', 'Schicht 3 – Adressen', ADDR, 1, 0.5),
-              f.select('a2', 'Schicht 2 – Adressen', ADDR, 2, 0.5),
+              f.select('n7', 'Schicht 7 – Name', osiN, osiN.indexOf(OSI_NAMES[0]), 0.5),
+              f.select('n3', 'Schicht 3 – Name', osiN, osiN.indexOf(OSI_NAMES[4]), 0.5),
+              f.select('n2', 'Schicht 2 – Name', osiN, osiN.indexOf(OSI_NAMES[5]), 0.5),
+              f.select('n1', 'Schicht 1 – Name', osiN, osiN.indexOf(OSI_NAMES[6]), 0.5),
+              f.select('p7', 'Schicht 7 – Protokolle', osiP, osiP.indexOf(PROTO[0]), 0.5),
+              f.select('p3', 'Schicht 3 – Protokolle', osiP, osiP.indexOf(PROTO[2]), 0.5),
+              f.select('p2', 'Schicht 2 – Protokolle', osiP, osiP.indexOf(PROTO[3]), 0.5),
+              f.select('a3', 'Schicht 3 – Adressen', osiA, osiA.indexOf(ADDR[1]), 0.5),
+              f.select('a2', 'Schicht 2 – Adressen', osiA, osiA.indexOf(ADDR[2]), 0.5),
               f.free('err', 'Je ein möglicher Fehler für Schicht 7, 3 und 2', 1.5, ul(['7: Server falsch konfiguriert, Dienst (z. B. DNS) nicht erreichbar', '3: falsche oder fehlende IP-Adresse, falsches Gateway', '2: Netzwerkkarte bzw. WLAN-Adapter defekt oder Treiberproblem, MAC-Filter']), { rows: 3 }),
             ],
           },
