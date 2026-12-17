@@ -67,7 +67,7 @@ app.addEventListener('change', (e) => {
     if (!data.settings.extraTime) delete data.settings.extraTime;
     save();
     extraNote = data.settings.extraTime ? `Gespeichert: Klausuren dauern jetzt ${withExtra(90, data.settings.extraTime)} statt 90 Minuten.` : 'Gespeichert: Klausuren dauern wieder 90 Minuten.';
-    renderHome();
+    rerenderPage();
     const sel = app.querySelector('[data-act=extratime]'); if (sel) sel.focus();
     return;
   }
@@ -76,7 +76,8 @@ app.addEventListener('change', (e) => {
       data.settings = Object.assign({}, data.settings, { examDate: el.value });
       delete data.settings.editDate;
       delete data.settings.planHidden;
-      save(); renderHome();
+      if (onStartPage()) startNote = 'date';
+      save(); rerenderPage();
     }
     return;
   }
@@ -152,7 +153,7 @@ app.addEventListener('click', (e) => {
     const p = installPrompt;
     installPrompt = null;
     p.prompt();
-    p.userChoice.finally(() => renderHome());
+    p.userChoice.finally(() => rerenderPage());
     return;
   }
   if (act === 'calc') { AP1.calc.toggle(); return; }

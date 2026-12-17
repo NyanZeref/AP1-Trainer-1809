@@ -22,6 +22,51 @@ function markStartSeen() {
   save();
 }
 
+let startNote = ''; // 'date': Bestätigung nach dem Eintragen des Prüfungstermins (einmalig)
+
+const onStartPage = () => !!app.querySelector('.start');
+
+/** Nach einer Einstellung die aktuelle Seite neu zeichnen (Startseite oder Übersicht/Fortschritt). */
+function rerenderPage() {
+  if (onStartPage()) renderStart(); else renderHome();
+}
+
+/** Drei Kacheln zum Einrichten: Prüfungstermin, Nachteilsausgleich, App & Offline. */
+function startSetupHtml() {
+  const s = data.settings || {};
+  const p = extraPct();
+  const note = extraNote; extraNote = '';
+  const dateNote = startNote === 'date'; startNote = '';
+  let dateInfo = '<p class="small muted">Dann zeigt die Übersicht einen Countdown und schlägt jeden Tag eine passende Prüfung, ein Training und Quiz-Begriffe vor.</p>';
+  if (s.examDate) {
+    const days = daysLeft(s.examDate);
+    dateInfo = `<p class="okline small"${dateNote ? ' role="status"' : ''}>✓ ${days > 0 ? `Noch ${days} ${days === 1 ? 'Tag' : 'Tage'} – der Lernplan steht in der Übersicht.` : days === 0 ? 'Heute ist Prüfungstag – viel Erfolg!' : 'Dieser Termin liegt in der Vergangenheit.'}</p>`;
+  }
+  return `<section class="start-block">
+    <h2>In einer Minute eingerichtet</h2>
+    <p class="muted start-sub">Alles freiwillig und nur in diesem Browser gespeichert – Sie können es später jederzeit unter „Fortschritt & Einstellungen“ ändern.</p>
+    <div class="start-setup">
+      <div class="start-card">
+        <span class="start-ico" aria-hidden="true">📅</span><h3>Prüfungstermin</h3>
+        <label class="small muted" for="start-date">Wann ist Ihre AP1?</label>
+        <input type="date" id="start-date" data-act="examdate" min="${isoToday()}" value="${esc(s.examDate || '')}">
+        ${dateInfo}
+      </div>
+      <div class="start-card">
+        <span class="start-ico" aria-hidden="true">⏱</span><h3>Nachteilsausgleich</h3>
+        <label class="small muted" for="start-extra">Zeitverlängerung für Klausuren</label>
+        <select id="start-extra" data-act="extratime">${EXTRA_OPTS.map((v) => `<option value="${v}"${v === p ? ' selected' : ''}>${v ? `+${v} % (${withExtra(90, v)} statt 90 Minuten)` : 'keine Verlängerung'}</option>`).join('')}</select>
+        ${note ? `<p class="okline small" role="status">✓ ${note}</p>` : '<p class="small muted">Wurde Ihnen für die Prüfung mehr Zeit genehmigt? Dann laufen alle Klausuren mit derselben Verlängerung – und die Zeiteinteilung rechnet sie mit ein.</p>'}
+      </div>
+      <div class="start-card">
+        <span class="start-ico" aria-hidden="true">📲</span><h3>Als App – auch offline</h3>
+        <p class="small muted">Installiert startet der AP1-Trainer wie eine App mit eigenem Symbol und funktioniert danach <strong>ohne Internet</strong> – z.&nbsp;B. in der Bahn oder in der Berufsschule.</p>
+        ${installHintHtml()}
+      </div>
+    </div>
+  </section>`;
+}
+
 function renderStart() {
   document.title = 'AP1-Trainer – kostenlos üben für Teil 1 der Abschlussprüfung';
   const exams = AP1.sets.filter((s) => s.kind === 'exam' && !s.mix).length;
@@ -40,7 +85,7 @@ function renderStart() {
           <a class="btn big" href="#/training" data-act="start-go">Themen-Training<small>gezielt Lücken schließen</small></a>
         </div>
         <ul class="start-chips" aria-label="Auf einen Blick">
-          <li>✓ Ohne Anmeldung</li><li>✓ Keine Datensammlung</li><li>✓ Kostenlos & werbefrei</li><li>✓ Funktioniert offline</li>
+          <li>✓ Ohne Anmeldung</li><li>✓ Keine Datensammlung</li><li>✓ Kostenlos & werbefrei</li><li>✓ Als App auch offline</li><li>✓ Nachteilsausgleich einstellbar</li>
         </ul>
       </section>
 
@@ -49,6 +94,8 @@ function renderStart() {
         ${card('🎯', `${trainings} Themen-Trainings`, 'Netzplan, Subnetting, Kalkulation, SQL, Datenmengen, Sicherheit und mehr – kurze Einheiten, um einzelne Themen gezielt zu üben.')}
         ${card('🗂️', `${terms} Begriffe im Quiz`, 'Abkürzungen und Fachbegriffe als Quiz oder Karteikarten. Was Sie schon sicher können, kommt seltener dran.')}
       </section>
+
+      ${startSetupHtml()}
 
       <section class="start-block">
         <h2>Was den AP1-Trainer besonders macht</h2>
@@ -77,7 +124,7 @@ function renderStart() {
         <ol class="welcome-steps start-steps">
           <li><span class="welcome-no" aria-hidden="true">1</span><div><strong>Prüfung oder Training wählen</strong><span>Klausur für den Ernstfall, Üben für Feedback nach jeder Teilaufgabe.</span></div></li>
           <li><span class="welcome-no" aria-hidden="true">2</span><div><strong>Bearbeiten und auswerten</strong><span>Note, Punkte und Lösungswege kommen sofort – ohne Wartezeit.</span></div></li>
-          <li><span class="welcome-no" aria-hidden="true">3</span><div><strong>Dranbleiben</strong><span>Unter „Fortschritt“ sehen Sie Ihre Entwicklung. Tipp: Als App installieren, dann geht es auch offline.</span></div></li>
+          <li><span class="welcome-no" aria-hidden="true">3</span><div><strong>Dranbleiben</strong><span>Unter „Fortschritt“ sehen Sie Ihre Entwicklung – und mit Prüfungstermin jeden Tag Ihren Lernplan.</span></div></li>
         </ol>
       </section>
 

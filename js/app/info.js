@@ -72,17 +72,21 @@ const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.
 
 const swSupported = () => 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
 
+/** Installieren-Knopf bzw. Anleitung passend zum Gerät (Einstellungen und Startseite). */
+function installHintHtml() {
+  if (isStandalone()) return '<p class="okline">✓ Sie nutzen den AP1-Trainer gerade als installierte App.</p>';
+  if (installPrompt) return '<p><button class="btn primary" data-act="install">📲 Als App installieren</button></p>';
+  if (isIOS()) return '<p class="small">Auf dem iPhone/iPad: In Safari unten auf <strong>Teilen</strong> <span aria-hidden="true">⬆︎</span> tippen und <strong>„Zum Home-Bildschirm“</strong> wählen.</p>';
+  return '<p class="small">Installieren: In Chrome oder Edge oben in der Adressleiste auf das Installieren-Symbol klicken, auf dem Android-Handy im Browsermenü <strong>„App installieren“</strong> bzw. <strong>„Zum Startbildschirm hinzufügen“</strong> wählen.</p>';
+}
+
 function appSectionHtml() {
   let status;
   if (!swSupported()) status = '<span class="muted">Die Offline-Nutzung ist nur auf der Website verfügbar, nicht beim direkten Öffnen der Datei.</span>';
   else if (navigator.serviceWorker.controller) status = '<span class="okline">✓ Offline verfügbar – alle Prüfungen, Trainings und das Quiz funktionieren auch ohne Internet.</span>';
   else status = '<span class="muted">Wird für die Offline-Nutzung vorbereitet … (nach dem nächsten Neuladen bereit)</span>';
 
-  let install;
-  if (isStandalone()) install = '<p class="okline">✓ Sie nutzen den AP1-Trainer gerade als installierte App.</p>';
-  else if (installPrompt) install = '<p><button class="btn primary" data-act="install">📲 Als App installieren</button></p>';
-  else if (isIOS()) install = '<p class="small">Auf dem iPhone/iPad: In Safari unten auf <strong>Teilen</strong> <span aria-hidden="true">⬆︎</span> tippen und <strong>„Zum Home-Bildschirm“</strong> wählen.</p>';
-  else install = '<p class="small">Installieren: In Chrome oder Edge oben in der Adressleiste auf das Installieren-Symbol klicken, auf dem Android-Handy im Browsermenü <strong>„App installieren“</strong> bzw. <strong>„Zum Startbildschirm hinzufügen“</strong> wählen.</p>';
+  const install = installHintHtml();
 
   return `<section class="settingcard settingwide"><h3>📲 App & Offline-Nutzung</h3>
       <p>${status}</p>
@@ -94,13 +98,13 @@ function appSectionHtml() {
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   installPrompt = e;
-  if (location.hash === '#/verlauf') renderHome();
+  if (location.hash === '#/verlauf' || onStartPage()) rerenderPage();
 });
 
 window.addEventListener('appinstalled', () => {
   installPrompt = null;
   flash = 'Der AP1-Trainer wurde als App installiert.';
-  if (location.hash === '#/verlauf') renderHome();
+  if (location.hash === '#/verlauf' || onStartPage()) rerenderPage();
 });
 
 const updateNet = () => document.body.classList.toggle('is-offline', !navigator.onLine);
