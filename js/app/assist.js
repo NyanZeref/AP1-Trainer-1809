@@ -145,6 +145,16 @@ function shortcutsDialog() {
   });
 }
 
+/* „Zum Inhalt springen“: Fokus auf die erste Überschrift hinter Navigation bzw. Reitern */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a.skip');
+  if (!a) return;
+  e.preventDefault(); // kein Hash-Wechsel, die App nutzt Hash-Routen
+  const target = app.querySelector('.task-title, #summary, h1, h2') || app;
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus();
+});
+
 const FIELD_SEL = 'input[data-k]:not([type=checkbox]):not([disabled]), textarea[data-k]:not([disabled]), select[data-k]:not([disabled])';
 
 document.addEventListener('keydown', (e) => {

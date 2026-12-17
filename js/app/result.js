@@ -152,11 +152,13 @@ function renderResult(att) {
       ${isReview(att) ? '' : '<button class="btn" data-act="share">🔗 <span class="lbl-long">Variante teilen</span><span class="lbl-short">Teilen</span></button>'}
       <button class="btn" data-act="start" data-set="${esc(att.setId)}" data-mode="${att.mode}"><span class="lbl-long">Neuer Durchgang</span><span class="lbl-short">Neu</span></button>
     </div>
-    <section id="summary" class="summary">${summaryHtml(att, inst)}</section>
+    <section id="summary" class="summary" tabindex="-1" aria-label="Ergebnis">${summaryHtml(att, inst)}</section>
     ${mixNote(inst)}
     ${inst.intro ? `<details class="scenario"><summary>Ausgangssituation</summary>${inst.intro}</details>` : ''}
     ${resultTasksHtml(att, inst)}`;
   markAbbrs(app);
+  // Nach dem Abgeben: Fokus aufs Ergebnis, damit Screenreader die Punktzahl direkt vorlesen
+  if (focusSummaryNext) { focusSummaryNext = false; document.getElementById('summary').focus({ preventScroll: true }); }
 }
 
 /* Aufgaben in der Auswertung: einklappbar, Filter „Nur Fehler“ (gilt für die laufende Sitzung) */

@@ -214,9 +214,11 @@ function deadline(att, inst) {
   return att.startedAt + examMinutes(att, inst) * 60000;
 }
 
+let focusSummaryNext = false;
 function finish(att) {
   if (tracker.att === att) trackEnd();
   if (!att.finishedAt) { att.finishedAt = Date.now(); save(); }
+  focusSummaryNext = true;
   location.hash = '#/r/' + att.id;
 }
 

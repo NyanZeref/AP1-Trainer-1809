@@ -240,6 +240,22 @@ input:disabled, select:disabled, textarea:disabled { opacity: .85; }
 .checks label.ok { background: var(--ok-bg); }
 .checks label.bad { background: var(--bad-bg); }
 .checks label.missed { outline: 2px dashed var(--ok); }
+.ck-text { flex: 1; }
+.ck-tag { margin-left: auto; padding-left: .6rem; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.checks label.ok .ck-tag, .checks label.missed .ck-tag { color: var(--ok); }
+.checks label.bad .ck-tag { color: var(--bad); }
+
+/* Barrierefreiheit: Sprunglink, unsichtbarer Vorlesetext, Windows-Kontrastmodus */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: .5rem; top: -3rem; z-index: 1000; padding: .5rem .9rem; border-radius: 6px; background: var(--accent); color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.skip:focus { top: .5rem; }
+[tabindex="-1"]:focus { outline: none; }
+@media (forced-colors: active) {
+  .fb, .badge, .timer, .checks label.ok, .checks label.bad, .okline, .solution { border: 1px solid CanvasText; }
+  .checks label.missed { outline: 2px dashed CanvasText; }
+  .btn, .tab, .seg { border: 1px solid ButtonText; }
+  .tab.active { border-width: 3px; }
+}
 
 /* Eingabefelder direkt in Tabellen (z. B. Nutzwertanalyse) */
 .figure.has-slots table.data td { vertical-align: middle; }

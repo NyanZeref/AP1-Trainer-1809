@@ -80,7 +80,9 @@ function renderField(att, t, p, fd, checked) {
       input = `<div class="checks">${fd.options.map((o, i) => {
         let cls = '';
         if (checked) cls = right.has(String(i)) ? (sel.has(String(i)) ? 'ok' : 'missed') : sel.has(String(i)) ? 'bad' : '';
-        return `<label class="${cls}"><input type="checkbox" data-k="${k}" value="${i}" ${sel.has(String(i)) ? 'checked' : ''} ${dis}> ${esc(o)}</label>`;
+        // Nicht nur über Farbe: Zustand zusätzlich als Zeichen und Text (Farbschwäche, Screenreader)
+        const tag = cls === 'ok' ? '✓ richtig' : cls === 'bad' ? '✗ falsch gewählt' : cls === 'missed' ? '○ fehlt' : '';
+        return `<label class="${cls}"><input type="checkbox" data-k="${k}" value="${i}" ${sel.has(String(i)) ? 'checked' : ''} ${dis}> <span class="ck-text">${esc(o)}</span>${tag ? `<span class="ck-tag">${tag}</span>` : ''}</label>`;
       }).join('')}</div>`;
       break;
     }
@@ -301,7 +303,7 @@ function renderAttempt(att) {
       <a href="${backLink(att)}" class="back">← Übersicht</a>
       <div class="bar-title">${esc(inst.title)} <span class="badge">${modeBadge(att)}</span>${extraBadge(att)}${inst.mix ? ' <span class="badge mixbadge" title="Aufgaben aus verschiedenen Prüfungen">🔀 Mix</span>' : ''}${att.group ? ` <span class="badge" title="Gemeinsame Variante – alle in der Gruppe haben dieselben Aufgaben">👥 ${variantCode(att.seed)}</span>` : ''}</div>
       ${displayBtn()}
-      ${dl ? '<div class="timer" id="timer" aria-live="off"></div>' : ''}
+      ${dl ? '<div class="timer" id="timer" aria-live="off"></div><div class="sr-only" id="timer-say" aria-live="polite"></div>' : ''}
       <button class="btn primary" data-act="ask-finish">${att.mode === 'exam' ? 'Abgeben' : 'Beenden & auswerten'}</button>
     </div>
     <div id="confirm"></div>
@@ -335,11 +337,26 @@ function renderAttempt(att) {
       if (rem <= 0) { clearInterval(timerHandle); att.timeUp = true; finish(att); return; }
       const m = Math.floor(rem / 60000), s = Math.floor((rem % 60000) / 1000);
       el.textContent = `⏱ ${m}:${String(s).padStart(2, '0')}`;
+      sayTimeLeft(att, rem);
       el.classList.toggle('warn', rem < 5 * 60000);
     };
     tick();
     timerHandle = setInterval(tick, 1000);
   }
+}
+
+/** Screenreader: Restzeit nur an wenigen Schwellen ansagen statt jede Sekunde. */
+const TIME_CALLS = [30, 10, 5, 1];
+const timeCalled = {};
+function sayTimeLeft(att, rem) {
+  const min = Math.ceil(rem / 60000);
+  const hit = TIME_CALLS.find((x) => min <= x && !(timeCalled[att.id] || []).includes(x));
+  if (hit === undefined) return;
+  // alle bereits unterschrittenen Schwellen merken, damit nach einem Neuaufbau nichts doppelt kommt
+  timeCalled[att.id] = TIME_CALLS.filter((x) => min <= x);
+  if (min < hit) return; // Schwelle lag schon vor dem Öffnen der Seite
+  const say = document.getElementById('timer-say');
+  if (say) say.textContent = `Noch ${hit} ${hit === 1 ? 'Minute' : 'Minuten'} Bearbeitungszeit.`;
 }
 
 function showConfirm(att) {
