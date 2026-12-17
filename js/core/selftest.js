@@ -28,6 +28,12 @@
           t.parts.forEach((p) => {
             if (AP1.topics && !AP1.topics.of(set.id, t.id, p.id)) err(set, seed, `${t.id}.${p.id}`, 'keinem Thema zugeordnet (js/core/topics.js)');
             const ids = new Set();
+            // Eingabefelder in der Abbildung (<span data-slot="…">) müssen zu einem Zahl- oder Textfeld gehören
+            String(p.figure || '').replace(/<span data-slot="([^"]+)"><\/span>/g, (m, sid) => {
+              const sf = p.fields.find((x) => x.id === sid);
+              if (!sf || (sf.type !== 'number' && sf.type !== 'text')) err(set, seed, `${t.id}.${p.id}.${sid}`, 'Tabellenfeld ohne passendes Zahl-/Textfeld');
+              return m;
+            });
             p.fields.forEach((fd) => {
               fields++;
               const where = `${t.id}.${p.id}.${fd.id}`;

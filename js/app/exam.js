@@ -95,6 +95,40 @@ function renderField(att, t, p, fd, checked) {
     ${input}${fb}</div>`;
 }
 
+/**
+ * Eingabefeld direkt in einer Abbildung (z. B. Tabellenzelle): <span data-slot="feldId"></span>.
+ * Nur für Zahl- und Textfelder; die Beschriftung steht als aria-label am Feld.
+ */
+const SLOT_RE = /<span data-slot="([^"]+)"><\/span>/g;
+function renderSlot(att, t, p, fd, checked) {
+  const k = key(t, p, fd);
+  const v = att.answers[k];
+  const id = 'f-' + k.replace(/\./g, '-');
+  let cls = '', fb = '';
+  if (checked) {
+    const r = S.scoreField(fd, v, att.self[k]);
+    cls = r.state === 'correct' ? ' ok' : r.state === 'partial' ? ' partial' : ' wrong';
+    fb = r.state === 'correct'
+      ? '<span class="slot-mark" aria-label="richtig">✓</span>'
+      : `<span class="slot-fix" title="Richtige Lösung">${esc(S.correctText(fd))}</span>`;
+  }
+  return `<span class="slot${cls}"><input id="${id}" type="text" data-k="${k}" value="${esc(v)}" ${checked ? 'disabled' : ''}
+    ${fd.type === 'number' ? 'inputmode="decimal"' : ''} autocomplete="off" spellcheck="false"
+    aria-label="${esc(fd.label)} (${pts(fd.points)} P.)" title="${esc(fd.label)} · ${pts(fd.points)} P.">${fb}</span>`;
+}
+/** Abbildung mit eingebetteten Feldern; liefert das HTML und die Ids der eingebetteten Felder. */
+function figureWithSlots(att, t, p, checked) {
+  const used = new Set();
+  if (!p.figure) return { html: '', used };
+  const html = p.figure.replace(SLOT_RE, (m, fid) => {
+    const fd = p.fields.find((x) => x.id === fid && (x.type === 'number' || x.type === 'text'));
+    if (!fd) return '<strong>?</strong>';
+    used.add(fid);
+    return renderSlot(att, t, p, fd, checked);
+  });
+  return { html, used };
+}
+
 /** Rendert die Teilaufgaben einer Aufgabe; aufeinanderfolgende Zusammenhang-Teile werden zu einem Kasten gebündelt. */
 function renderParts(att, t, forceChecked) {
   const out = [];
@@ -104,7 +138,7 @@ function renderParts(att, t, forceChecked) {
     const labels = ctx.map((p) => p.label).filter(Boolean);
     const range = labels.length > 1 ? `${labels[0]} bis ${labels[labels.length - 1]}` : labels[0] || '';
     out.push(`<details class="part ctxpart"><summary><strong>Zusammenhang${range ? ': Teilaufgabe' + (labels.length > 1 ? 'n ' : ' ') + esc(range) : ''}</strong> – hatten Sie richtig. Aufklappen, falls die folgende Teilaufgabe darauf aufbaut.</summary>
-      ${ctx.map((p) => `<div class="ctxitem"><span class="plabel">${esc(p.label)}</span><div class="prompt">${p.prompt}</div>${p.figure ? `<div class="figure">${p.figure}</div>` : ''}</div>`).join('')}
+      ${ctx.map((p) => `<div class="ctxitem"><span class="plabel">${esc(p.label)}</span><div class="prompt">${p.prompt}</div>${p.figure ? `<div class="figure">${p.figure.replace(SLOT_RE, '<strong>?</strong>')}</div>` : ''}</div>`).join('')}
     </details>`);
     ctx = [];
   };
@@ -125,11 +159,13 @@ function renderPart(att, t, p, forceChecked) {
     : `<button class="flagbtn ${flagged ? 'on' : ''}" data-act="flag" data-t="${t.id}" data-p="${p.id}" aria-pressed="${flagged}" title="Als unsicher markieren, um später darauf zurückzukommen">⚑ ${flagged ? 'Markiert' : 'Markieren'}</button>`;
   const full = checked && !r.pending && r.score >= r.max;
   const noAbbr = abbrAllowed(att) ? spoilerAbbrs(p) : [];
+  const figr = figureWithSlots(att, t, p, checked);
+  const rest = p.fields.filter((fd) => !figr.used.has(fd.id));
   return `<section class="part ${flagged ? 'flagged' : ''}${full ? ' res-full' : ''}" id="part-${t.id}-${p.id}" data-t="${t.id}" data-p="${p.id}"${noAbbr.length ? ` data-noabbr="${noAbbr.join(',')}"` : ''}>
     <header><span class="plabel">${esc(p.label)}</span><span class="muted">${pts(p.points)} ${p.points === 1 ? 'Punkt' : 'Punkte'}</span>${scoreBadge}<span class="flagslot">${flagBtn}</span></header>
     <div class="prompt">${p.prompt}</div>
-    ${p.figure ? `<div class="figure">${p.figure}</div>` : ''}
-    <div class="fields">${p.fields.map((fd) => renderField(att, t, p, fd, checked)).join('')}</div>
+    ${figr.html ? `<div class="figure${figr.used.size ? ' has-slots' : ''}">${figr.html}</div>` : ''}
+    ${rest.length ? `<div class="fields">${rest.map((fd) => renderField(att, t, p, fd, checked)).join('')}</div>` : ''}
     ${!checked && att.mode === 'practice' ? `<div class="part-actions"><button class="btn primary" data-act="check" data-t="${t.id}" data-p="${p.id}">Antwort prüfen</button></div>` : ''}
     ${checked && p.explanation ? `<div class="explain"><div class="sol-head">Lösungsweg</div>${p.explanation}</div>` : ''}
     ${checked ? `<p class="report"><a href="${esc(reportUrl(att, t, p))}" target="_blank" rel="noopener" title="Öffnet GitHub mit einer vorausgefüllten Fehlermeldung (GitHub-Konto nötig)">⚠ Fehler in dieser Teilaufgabe melden</a></p>` : ''}

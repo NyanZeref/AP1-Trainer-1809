@@ -41,8 +41,10 @@
       // je Zeile 2 Werte verdecken (12 Felder)
       const hidden = CRIT.map(() => rng.sample([0, 1, 2, 3], 2));
       const tot = DEV.map((_, d) => round(CRIT.reduce((a, c, k) => a + c[1][d] * W[k] / 100, 0), 2));
-      const cell = (k, d) => (hidden[k].includes(d) ? '<strong>?</strong>' : CRIT[k][1][d]);
-      const tbl = fig.table(['Kriterium', 'Gewichtung', ...DEV], CRIT.map((c, k) => [c[0], W[k] + ' %', ...DEV.map((_, d) => cell(k, d))]));
+      // Fehlende Werte und Summen werden direkt in der Tabelle eingetragen
+      const cell = (k, d) => (hidden[k].includes(d) ? `<span data-slot="p${k}${d}"></span>` : CRIT[k][1][d]);
+      const tbl = fig.table(['Kriterium', 'Gewichtung', ...DEV].map(fig.shy), CRIT.map((c, k) => [fig.shy(c[0]), W[k] + ' %', ...DEV.map((_, d) => cell(k, d))])
+        .concat([[`<strong>${fig.shy('Summe gewichtete Punkte')}</strong>`, '100 %', ...DEV.map((_, d) => `<span data-slot="s${d}"></span>`)]]), 'data nwa');
       const specs = fig.table(['Modell', 'Ausstattung', 'Preis'], [
         ['Notebook mit Dockingstation', '14" Full HD, Core i5 (Mobil), 8 GB RAM, 256 GB SSD, Webcam', eur(rng.step(1250, 1550, 10))],
         ['All-in-One-PC', '17" Full HD, Core i3, 4 GB RAM, 500 GB HDD, WLAN', eur(rng.step(520, 640, 10))],

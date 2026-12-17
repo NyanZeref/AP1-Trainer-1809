@@ -48,9 +48,10 @@
       const vLabels = V.map((v) => 'Anbieter ' + v);
 
       const tbl = fig.table(
-        ['Kriterium', 'Gewichtung in %', ...vLabels],
-        crits.map((c, k) => [c, k === missing ? '<strong>?</strong>' : weights[k], ...scores.map((s) => s[k])])
-          .concat([['<em>Summe</em>', '100', '', '', '', '']])
+        ['Kriterium', 'Gewichtung in %', ...vLabels].map(fig.shy),
+        crits.map((c, k) => [fig.shy(c), k === missing ? '<span data-slot="w"></span>' : weights[k], ...scores.map((s) => s[k])])
+          .concat([[`<strong>${fig.shy('Nutzwert')}</strong>`, '100', ...V.map((v) => `<span data-slot="t${v}"></span>`)]]),
+        'data nwa'
       );
 
       // Teil b) Kosten

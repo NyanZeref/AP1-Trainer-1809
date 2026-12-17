@@ -203,5 +203,14 @@
     return `<blockquote class="quote" lang="${lang || 'en'}">${html}</blockquote>`;
   }
 
-  AP1.fig = { port, symbol, rj45, terminal, table, speedtest, useCase, useCaseGen, topology, struktogramm, gantt, quote, PORT_NAMES: Object.keys(PORTS) };
+  /** Weiche Trennstellen für lange Wörter in schmalen Tabellen (Handy); unbekannte Wörter bleiben unverändert. */
+  const SHY = {
+    Notebook: 'Note|book', Gewichtung: 'Gewich|tung', Platzbedarf: 'Platz|bedarf', Ergonomie: 'Ergo|nomie',
+    Performance: 'Perfor|mance', Verfügbarkeit: 'Verfüg|barkeit', Erweiterung: 'Erwei|terung', gewichtete: 'gewich|tete',
+    Prozessorleistung: 'Prozessor|leistung', Grafikleistung: 'Grafik|leistung', Arbeitsspeicher: 'Arbeits|speicher',
+    Bildschirmqualität: 'Bildschirm|qualität', Anbieter: 'Anbie|ter', Nutzwert: 'Nutz|wert',
+  };
+  const shy = (text) => String(text).replace(/[A-Za-zÄÖÜäöüß]{8,}/g, (w) => (SHY[w] ? SHY[w].replace(/\|/g, '&shy;') : w));
+
+  AP1.fig = { port, symbol, rj45, terminal, table, shy, speedtest, useCase, useCaseGen, topology, struktogramm, gantt, quote, PORT_NAMES: Object.keys(PORTS) };
 })();
