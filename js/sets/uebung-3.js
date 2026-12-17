@@ -1,7 +1,7 @@
 /*
- * AP1 – Variante zur Prüfung Herbst 2024 (Einrichten eines IT-gestützten Arbeitsplatzes).
- * Themen und Aufbau orientieren sich an der Originalprüfung; Szenario, Formulierungen,
- * Grafiken und Zahlenwerte sind eigenständig und werden bei jedem Durchgang neu erzeugt.
+ * AP1 – Übungsprüfung 3 (Einrichten eines IT-gestützten Arbeitsplatzes).
+ * Eigenständige Übungsaufgaben zu typischen AP1-Themen; Szenario, Formulierungen,
+ * Grafiken und Zahlenwerte werden bei jedem Durchgang neu erzeugt.
  */
 (function () {
   'use strict';
@@ -419,10 +419,10 @@
   };
 
   AP1.registerSet({
-    id: 'ap1-2024-herbst',
+    id: 'uebung-3',
     kind: 'exam',
     order: 5,
-    title: 'AP1 – Variante Herbst 2024',
+    title: 'Übungsprüfung 3',
     subtitle: 'Einrichten eines IT-gestützten Arbeitsplatzes · 4 Aufgaben · 100 Punkte',
     durationMin: 90,
     context(rng) { return { firma: rng.pick(FIRMEN) }; },

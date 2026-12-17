@@ -11,7 +11,11 @@
     try {
       const raw = localStorage.getItem(KEY);
       const data = raw ? JSON.parse(raw) : null;
-      if (data && data.attempts) return data;
+      if (data && data.attempts) {
+        // frühere Kennungen der Übungsprüfungen übernehmen (einmalig, danach gespeichert)
+        if (AP1.migrateAttempt && Object.values(data.attempts).map((a) => AP1.migrateAttempt(a)).some(Boolean)) save(data);
+        return data;
+      }
     } catch (e) {
       available = false;
       if (memoryFallback) return memoryFallback;
@@ -46,6 +50,7 @@
     let attempts = 0, terms = 0;
     for (const [id, a] of Object.entries(parsed.attempts)) {
       if (a && a.setId && typeof a.seed === 'number') {
+        if (AP1.migrateAttempt) AP1.migrateAttempt(a);
         data.attempts[id] = a;
         attempts++;
       }

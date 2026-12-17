@@ -1,7 +1,7 @@
 /*
- * AP1 – Variante zur Prüfung Frühjahr 2022 (Einrichten eines IT-gestützten Arbeitsplatzes).
- * Themen und Aufbau orientieren sich an der Originalprüfung; Szenario, Formulierungen,
- * Grafiken und Zahlenwerte sind eigenständig und werden bei jedem Durchgang neu erzeugt.
+ * AP1 – Übungsprüfung 8 (Einrichten eines IT-gestützten Arbeitsplatzes).
+ * Eigenständige Übungsaufgaben zu typischen AP1-Themen; Szenario, Formulierungen,
+ * Grafiken und Zahlenwerte werden bei jedem Durchgang neu erzeugt.
  */
 (function () {
   'use strict';
@@ -339,10 +339,10 @@
   };
 
   AP1.registerSet({
-    id: 'ap1-2022-fruehjahr',
+    id: 'uebung-8',
     kind: 'exam',
     order: 35,
-    title: 'AP1 – Variante Frühjahr 2022',
+    title: 'Übungsprüfung 8',
     subtitle: 'Einrichten eines IT-gestützten Arbeitsplatzes · 4 Aufgaben · 100 Punkte',
     durationMin: 90,
     context(rng) {

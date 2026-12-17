@@ -173,8 +173,8 @@ function gradeHistoryHtml() {
   return `<h2>Notenverlauf</h2>
     <div class="stats">
       <div class="stat"><span>Klausuren</span><strong>${h.length}</strong><small>im Klausurmodus abgegeben</small></div>
-      <div class="stat"><span>Letzte Note</span><strong>${last.r.grade.note}</strong><small>${pts(last.r.percent)} % · ${esc(last.set.title.replace('AP1 – Variante ', ''))}</small></div>
-      <div class="stat"><span>Beste Note</span><strong>${best.r.grade.note}</strong><small>${pts(best.r.percent)} % · ${esc(best.set.title.replace('AP1 – Variante ', ''))}</small></div>
+      <div class="stat"><span>Letzte Note</span><strong>${last.r.grade.note}</strong><small>${pts(last.r.percent)} % · ${esc(last.set.title)}</small></div>
+      <div class="stat"><span>Beste Note</span><strong>${best.r.grade.note}</strong><small>${pts(best.r.percent)} % · ${esc(best.set.title)}</small></div>
       <div class="stat"><span>Durchschnitt</span><strong>${pts(Math.round(avg * 10) / 10)} %</strong><small>Note ${S.grade(avg).note}</small></div>
       ${trend}
     </div>
@@ -202,7 +202,7 @@ function gradeChartSvg(h) {
   const ly = y(last.r.percent) + (below ? 22 : -12);
   const lastLabel = `<text x="${x(n - 1) - (n === 1 ? 0 : 4)}" y="${Math.min(Math.max(ly, T + 12), T + ih - 4)}" class="g-val" text-anchor="${n === 1 ? 'middle' : 'end'}">${pts(last.r.percent)} %</text>`;
   const tipData = h.map((e) => ({
-    title: e.set.title.replace('AP1 – Variante ', 'AP1 '),
+    title: e.set.title,
     date: fmtDateTime(e.att.finishedAt),
     line: `${pts(e.r.score)} / ${e.r.max} Punkte · ${pts(e.r.percent)} %`,
     grade: `Note ${e.r.grade.note} (${e.r.grade.text})${e.r.pending ? ' · vorläufig' : ''}`,

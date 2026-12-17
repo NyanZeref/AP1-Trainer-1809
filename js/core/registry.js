@@ -27,7 +27,40 @@
     AP1.sets.sort((a, b) => (a.order || 0) - (b.order || 0));
   };
 
+  /**
+   * Frühere Kennungen der Übungsprüfungen. Gespeicherte Durchgänge, Sicherungsdateien und
+   * alte Gruppenlinks werden darüber auf die aktuellen Kennungen umgestellt.
+   */
+  const LEGACY_IDS = { 'ap1-2026-fruehjahr': 'uebung-1', 'ap1-2025-fruehjahr': 'uebung-2', 'ap1-2024-herbst': 'uebung-3', 'ap1-2024-fruehjahr': 'uebung-4', 'ap1-2023-herbst': 'uebung-5', 'ap1-2023-fruehjahr': 'uebung-6', 'ap1-2022-herbst': 'uebung-7', 'ap1-2022-fruehjahr': 'uebung-8', 'ap1-2021-herbst': 'uebung-9' };
+  const LEGACY_RE = new RegExp('(' + Object.keys(LEGACY_IDS).join('|') + ')(?=~)', 'g');
+  AP1.currentSetId = (id) => LEGACY_IDS[id] || id;
+
+  /** Stellt einen gespeicherten Durchgang auf aktuelle Kennungen um (auch Mix-Aufgaben „alt~t1“). Gibt true zurück, wenn sich etwas geändert hat. */
+  AP1.migrateAttempt = function (att) {
+    if (!att || typeof att !== 'object') return false;
+    let changed = false;
+    if (LEGACY_IDS[att.setId]) { att.setId = LEGACY_IDS[att.setId]; changed = true; }
+    const fix = (v) => {
+      if (typeof v === 'string') {
+        LEGACY_RE.lastIndex = 0;
+        if (!LEGACY_RE.test(v)) return v;
+        changed = true;
+        return v.replace(LEGACY_RE, (m) => LEGACY_IDS[m]);
+      }
+      if (Array.isArray(v)) return v.map(fix);
+      if (v && typeof v === 'object') {
+        const out = {};
+        Object.keys(v).forEach((k) => { out[fix(k)] = fix(v[k]); });
+        return out;
+      }
+      return v;
+    };
+    Object.keys(att).forEach((k) => { if (k !== 'setId') att[k] = fix(att[k]); });
+    return changed;
+  };
+
   AP1.getSet = function (id) {
+    id = AP1.currentSetId(id);
     return AP1.sets.find((s) => s.id === id) || null;
   };
 

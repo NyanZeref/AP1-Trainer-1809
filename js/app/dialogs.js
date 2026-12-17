@@ -103,6 +103,7 @@ function shareDialog(att) {
 
 /** Startseite eines Gruppen-Links. */
 function renderGroup(setId, seed, mode) {
+  setId = AP1.currentSetId(setId); // alte Gruppenlinks mit früheren Kennungen
   const set = AP1.getSet(setId);
   if (!set || !(seed >= 0)) {
     app.innerHTML = `${AP1.nav('')}<div class="notice warn"><strong>Dieser Link ist ungültig oder veraltet.</strong> Die angegebene Prüfung gibt es nicht (mehr). Bitten Sie um einen neuen Link.</div><p><a class="btn" href="#/">← Zur Übersicht</a></p>`;

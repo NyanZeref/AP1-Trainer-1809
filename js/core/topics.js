@@ -31,55 +31,55 @@
   ];
 
   const EXAMS = {
-    'ap1-2026-fruehjahr': {
+    'uebung-1': {
       t1: 'aa:sec ab:hw ac:energie ad:daten b:daten ca:hw cb:hw cc:hw',
       t2: 'a:subnetz b:netz c:ipv6 d:ipv6 e:projekt',
       t3: 'a:recht ba:wirt bb:wirt ca:recht cb:wirt da:subnetz db:netz ea:wirt eb:wirt ec:wirt',
       t4: 'a:prog ba:prog bb:prog c:db',
     },
-    'ap1-2025-fruehjahr': {
+    'uebung-2': {
       t1: 'aa:kauf ab:kauf ac:kauf b:hw c:hw d:subnetz ea:sec eb:sec',
       t2: 'aa:recht ab:recht ba:sec bb:sec bc:sec c:sw da:sec db:netz',
       t3: 'aa:projekt ab:projekt b:sw c:prog d:prog e:prog',
       t4: 'a:wirt b:wirt c:kauf d:wirt ea:netz eb:netz fa:db fb:db',
     },
-    'ap1-2024-herbst': {
+    'uebung-3': {
       t1: 'a:sec b:sec c:sec da:subnetz db:subnetz dc:netz dd:netz',
       t2: 'a:wirt b:prog c:prog d:prog e:prog f:kauf',
       t3: 'a:kauf ba:hw bb:hw bc:hw ca:sec cb:sec cc:sec cd:sec',
       t4: 'a:projekt b:db c:wirt d:wirt e:wirt',
     },
-    'ap1-2024-fruehjahr': {
+    'uebung-4': {
       t1: 'aa:kauf ab:kauf b:kauf c:hw d:recht e:recht fa:recht fb:recht',
       t2: 'a:netz b:netz c:ipv6 d:netz e:netz f:netz g:netz',
       t3: 'a:sw b:sw c:sw da:daten db:daten dc:daten e:energie f:energie',
       t4: 'a:sec b:sec c:raid da:sec db:sec e:sec f:daten',
     },
-    'ap1-2023-herbst': {
+    'uebung-5': {
       t1: 'a:prog ba:wirt bb:wirt c:wirt d:wirt e:wirt',
       t2: 'a:wirt b:wirt c:wirt d:wirt e:kauf f:wirt',
       t3: 'a:recht b:sec ca:sec cb:sec cc:sec cd:sec da:sec db:sec',
       t4: 'aa:projekt ab:db ba:projekt bb:projekt bc:projekt ca:db cb:db cc:db cd:db',
     },
-    'ap1-2023-fruehjahr': {
+    'uebung-6': {
       t1: 'a:hw b:kauf c:hw d:kauf',
       t2: 'aa:kauf ab:kauf ba:kauf bb:kauf bc:wirt bd:wirt',
       t3: 'a:sw ba:sec bb:sec bc:sec bd:sec be:sw ca:sec cb:recht',
       t4: 'a:wirt ba:projekt bb:projekt c:prog da:db db:db',
     },
-    'ap1-2022-herbst': {
+    'uebung-7': {
       t1: 'a:wirt b:projekt c:projekt d:projekt e:kauf f:recht',
       t2: 'a:daten ba:daten bb:daten ca:raid cb:raid cc:raid d:raid e:hw',
       t3: 'a:ipv6 b:ipv6 c:ipv6 d:ipv6 e:ipv6 f:ipv6 g:kauf',
       t4: 'aa:db ab:db ac:db b:prog c:db',
     },
-    'ap1-2022-fruehjahr': {
+    'uebung-8': {
       t1: 'aa:wirt ab:wirt b:wirt ca:projekt cb:wirt',
       t2: 'aa:hw ab:hw b:hw c:hw d:hw e:hw fa:hw fb:hw g:hw',
       t3: 'a:netz b:netz c:netz d:netz e:netz f:netz',
       t4: 'a:wirt b:sw c:kauf d:prog e:daten',
     },
-    'ap1-2021-herbst': {
+    'uebung-9': {
       t1: 'a:projekt b:projekt c:projekt d:projekt e:projekt',
       t2: 'a:energie b:energie c:energie d:energie e:prog',
       t3: 'a:projekt ba:kauf bb:kauf c:wirt d:wirt e:raid',

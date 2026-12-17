@@ -56,6 +56,7 @@ function filterInstance(inst, only) {
 const isReview = (a) => !!(a && a.only);
 
 function newAttempt(setId, mode, extra) {
+  setId = AP1.currentSetId(setId);
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const set = AP1.getSet(setId);
   if (mode === 'exam' && set && set.durationMin && extraPct() && !(extra && extra.only)) extra = Object.assign({ extraTime: extraPct() }, extra);

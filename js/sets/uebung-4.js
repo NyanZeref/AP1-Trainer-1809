@@ -1,7 +1,7 @@
 /*
- * AP1 – Variante zur Prüfung Frühjahr 2024 (Einrichten eines IT-gestützten Arbeitsplatzes).
- * Themen und Aufbau orientieren sich an der Originalprüfung; Szenario, Formulierungen und
- * Zahlenwerte sind eigenständig und werden bei jedem Durchgang neu erzeugt.
+ * AP1 – Übungsprüfung 4 (Einrichten eines IT-gestützten Arbeitsplatzes).
+ * Eigenständige Übungsaufgaben zu typischen AP1-Themen; Szenario, Formulierungen,
+ * Grafiken und Zahlenwerte werden bei jedem Durchgang neu erzeugt.
  */
 (function () {
   'use strict';
@@ -538,10 +538,10 @@
   };
 
   AP1.registerSet({
-    id: 'ap1-2024-fruehjahr',
+    id: 'uebung-4',
     kind: 'exam',
     order: 10,
-    title: 'AP1 – Variante Frühjahr 2024',
+    title: 'Übungsprüfung 4',
     subtitle: 'Einrichten eines IT-gestützten Arbeitsplatzes · 4 Aufgaben · 100 Punkte',
     durationMin: 90,
     context(rng) {

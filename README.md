@@ -54,8 +54,8 @@ Gerüst:
 
 ```js
 AP1.registerSet({
-  id: 'ap1-2025-herbst', kind: 'exam', order: 20,
-  title: 'AP1 – Variante Herbst 2025', subtitle: '…', durationMin: 90,
+  id: 'uebung-10', kind: 'exam', order: 0,
+  title: 'Übungsprüfung 10', subtitle: '…', durationMin: 90,
   context(rng) { return { firma: rng.pick([...]) }; },      // gemeinsame Werte
   intro(ctx) { return '<p>Ausgangssituation …</p>'; },
   tasks: [{

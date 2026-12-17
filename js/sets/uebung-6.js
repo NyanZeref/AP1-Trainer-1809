@@ -1,7 +1,7 @@
 /*
- * AP1 – Variante zur Prüfung Frühjahr 2023 (Einrichten eines IT-gestützten Arbeitsplatzes).
- * Themen und Aufbau orientieren sich an der Originalprüfung; Szenario, Formulierungen,
- * Grafiken und Zahlenwerte sind eigenständig und werden bei jedem Durchgang neu erzeugt.
+ * AP1 – Übungsprüfung 6 (Einrichten eines IT-gestützten Arbeitsplatzes).
+ * Eigenständige Übungsaufgaben zu typischen AP1-Themen; Szenario, Formulierungen,
+ * Grafiken und Zahlenwerte werden bei jedem Durchgang neu erzeugt.
  */
 (function () {
   'use strict';
@@ -321,10 +321,10 @@
   };
 
   AP1.registerSet({
-    id: 'ap1-2023-fruehjahr',
+    id: 'uebung-6',
     kind: 'exam',
     order: 25,
-    title: 'AP1 – Variante Frühjahr 2023',
+    title: 'Übungsprüfung 6',
     subtitle: 'Einrichten eines IT-gestützten Arbeitsplatzes · 4 Aufgaben · 100 Punkte',
     durationMin: 90,
     context(rng) { return { f: rng.pick(FIRMEN) }; },
